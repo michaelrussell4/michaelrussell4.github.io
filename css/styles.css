@@ -697,6 +697,11 @@ html[data-theme="dark"] .topic-pill[aria-pressed="true"] {
   color: #047857;
 }
 
+.icon-religion {
+  background: rgba(217, 70, 239, 0.11);
+  color: #a21caf;
+}
+
 .icon-utility {
   background: rgba(244, 63, 94, 0.12);
   color: #be123c;
@@ -711,6 +716,7 @@ html[data-theme="dark"] .icon-music { color: #c4b5fd; }
 html[data-theme="dark"] .icon-education { color: #7dd3fc; }
 html[data-theme="dark"] .icon-history { color: #fcd34d; }
 html[data-theme="dark"] .icon-publishing { color: #6ee7b7; }
+html[data-theme="dark"] .icon-religion { color: #f0abfc; }
 html[data-theme="dark"] .icon-utility { color: #fda4af; }
 html[data-theme="dark"] .icon-nlp { color: #a5b4fc; }
 
@@ -1285,6 +1291,159 @@ html[data-theme="dark"] .btn-card-primary:hover {
 
 .tooltip-line {
   color: var(--text-secondary);
+}
+
+.analytics-grid-secondary {
+  margin-top: 1.25rem;
+}
+
+/* Domain x Tech Matrix */
+.matrix-wrap {
+  overflow-x: auto;
+}
+
+.matrix-grid {
+  display: grid;
+  gap: 0.35rem;
+  align-items: center;
+  min-width: 340px;
+}
+
+.matrix-corner {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding-right: 0.35rem;
+}
+
+.matrix-col-head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 0.2rem 0.15rem;
+  border-radius: var(--radius-sm);
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.matrix-row-head {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0.25rem 0.45rem 0.25rem 0.2rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.matrix-col-head.is-highlighted,
+.matrix-row-head.is-highlighted {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.matrix-cell {
+  height: 2.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.matrix-cell.is-empty {
+  background: var(--heat-0);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.matrix-cell:not(.is-empty):hover {
+  transform: scale(1.06);
+  border-color: var(--text);
+}
+
+.matrix-lvl-1 { background: var(--heat-1); color: var(--text); }
+.matrix-lvl-2 { background: var(--heat-2); color: #ffffff; }
+.matrix-lvl-3 { background: var(--heat-3); color: #ffffff; }
+.matrix-lvl-4 { background: var(--heat-4); color: #ffffff; }
+
+html[data-theme="dark"] .matrix-lvl-3,
+html[data-theme="dark"] .matrix-lvl-4 {
+  color: #090d16;
+}
+
+/* Weekly Coding Rhythm */
+.rhythm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mean-ref-line {
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  opacity: 0.8;
+}
+
+.mean-ref-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--text-muted);
+}
+
+.rhythm-bar {
+  fill: var(--heat-2);
+  transition: fill 0.14s ease;
+}
+
+.rhythm-bar.is-weekend {
+  fill: var(--heat-1);
+}
+
+.rhythm-bar.is-peak,
+.rhythm-bar:hover {
+  fill: var(--accent);
+}
+
+.rhythm-split {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.split-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.38rem;
+}
+
+.split-track {
+  display: flex;
+  height: 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  gap: 2px;
+}
+
+.split-weekday {
+  background: var(--accent);
+  height: 100%;
+}
+
+.split-weekend {
+  background: var(--node-project);
+  height: 100%;
 }
 
 /* Experience Timeline */

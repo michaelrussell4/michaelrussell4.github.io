@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:49:49Z",
+  "generated_at": "2026-12-14T23:22:22Z",
   "owner": "michaelrussell4",
   "count": 14,
   "sites": [
@@ -87,6 +87,7 @@
       "url": "https://michaelrussell4.github.io/bom-essays/",
       "description": "AI-assisted, primary-source essays on the Book of Mormon and Latter-day Saint history.",
       "topics": [
+        "religion",
         "history",
         "publishing"
       ],
@@ -124,7 +125,8 @@
       "url": "https://michaelrussell4.github.io/gazelem-press/",
       "description": "Minimalist EPUB and historical text publishing showcase.",
       "topics": [
-        "publishing"
+        "publishing",
+        "religion"
       ],
       "language": "Python",
       "languages": [
@@ -143,6 +145,7 @@
       "url": "https://michaelrussell4.github.io/bom-lifespan/",
       "description": "Book of Mormon Lifespan Explorer & Chronology Visualizer",
       "topics": [
+        "religion",
         "history",
         "education"
       ],
@@ -163,8 +166,8 @@
       "url": "https://michaelrussell4.github.io/mr-gospel-study/",
       "description": "Gospel Study Journal & Scripture Research Library by Michael Garrett Russell",
       "topics": [
-        "publishing",
-        "history"
+        "religion",
+        "publishing"
       ],
       "language": "Python",
       "languages": [
@@ -235,6 +238,7 @@
       "url": "https://michaelrussell4.github.io/gospel-article-integration/",
       "description": "Welcome to your LDS Gospel Study Archive! This is a modern, premium static web application designed to host, index, and explore your personal gospel journal articles while integrating them with the LDS standard works…",
       "topics": [
+        "religion",
         "publishing"
       ],
       "language": "Rich Text Format",
@@ -273,12 +277,12 @@
     "hygiene_note": "Excludes Rich Text Format archives and generated EPUB HTML blobs (> 2 MB/repo) so volume reflects authored source code.",
     "summary": {
       "public_owned_repos": 21,
-      "total_commits_owned": 491,
-      "contributions_12m": 300,
+      "total_commits_owned": 492,
+      "contributions_12m": 301,
       "active_days_12m": 76,
       "peak_day": {
         "date": "2026-12-14",
-        "count": 24
+        "count": 25
       },
       "languages_count": 13,
       "total_code_bytes": 4319660,
@@ -502,7 +506,7 @@
       {
         "month": "2026-12",
         "label": "Dec",
-        "count": 81
+        "count": 82
       }
     ],
     "calendar_weeks": [
@@ -2438,7 +2442,7 @@
         ],
         [
           "2026-12-14",
-          24,
+          25,
           1
         ]
       ]

@@ -5,11 +5,11 @@
   },
   "bom-essays": {
     "title": "Book of Mormon Essays",
-    "topics": ["history", "publishing"]
+    "topics": ["religion", "history", "publishing"]
   },
   "bom-lifespan": {
     "title": "Book of Mormon Lifespan Explorer",
-    "topics": ["history", "education"]
+    "topics": ["religion", "history", "education"]
   },
   "culinary-tool": {
     "title": "Hearth & Bench",
@@ -25,11 +25,12 @@
   },
   "gazelem-press": {
     "title": "Gazelem Press",
-    "topics": ["publishing"]
+    "topics": ["publishing", "religion"],
+    "extra_topics": ["religion"]
   },
   "gospel-article-integration": {
     "title": "LDS Gospel Study Archive",
-    "topics": ["publishing"]
+    "topics": ["religion", "publishing"]
   },
   "homeschool-tool": {
     "title": "Homeschool Print Studio",
@@ -41,7 +42,7 @@
   },
   "mr-gospel-study": {
     "title": "Gospel Study Journal",
-    "topics": ["publishing", "history"],
+    "topics": ["religion", "publishing"],
     "language": "Python"
   },
   "nlp-easy-reader": {

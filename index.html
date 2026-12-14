@@ -319,6 +319,33 @@
           </article>
         </div>
 
+        <div class="analytics-grid analytics-grid-secondary">
+          <article class="viz-panel">
+            <div class="viz-header">
+              <div>
+                <h3>Domain &times; Tech Stack Matrix</h3>
+                <p class="viz-sub">Co-occurrence of project domains and core languages (click any cell to filter).</p>
+              </div>
+            </div>
+            <div id="matrix-wrap" class="matrix-wrap"></div>
+          </article>
+
+          <article class="viz-panel">
+            <div class="viz-header">
+              <div>
+                <h3>Weekly Coding Rhythm</h3>
+                <p class="viz-sub">Day-of-week contribution profile with mean reference line.</p>
+              </div>
+              <div id="rhythm-metric-group" class="segmented-control" role="group" aria-label="Weekly rhythm metric">
+                <button type="button" class="seg-btn" data-metric="total" aria-pressed="true">Total</button>
+                <button type="button" class="seg-btn" data-metric="avg" aria-pressed="false">Avg / Active Day</button>
+              </div>
+            </div>
+            <div id="rhythm-wrap" class="rhythm-wrap"></div>
+            <div id="rhythm-split" class="rhythm-split"></div>
+          </article>
+        </div>
+
         <div id="viz-tooltip" class="viz-tooltip" role="tooltip" hidden></div>
       </div>
     </section>

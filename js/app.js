@@ -34,8 +34,8 @@ const PROJECT_ICON_MAP = {
   'bom-essays': 'history',
   'gazelem-press': 'publishing',
   'runic-reflections': 'publishing',
-  'mr-gospel-study': 'publishing',
-  'gospel-article-integration': 'publishing',
+  'mr-gospel-study': 'religion',
+  'gospel-article-integration': 'religion',
 };
 
 const TOPIC_ICON_MAP = {
@@ -44,6 +44,7 @@ const TOPIC_ICON_MAP = {
   education: 'education',
   history: 'history',
   publishing: 'publishing',
+  religion: 'religion',
   utility: 'utility',
   nlp: 'nlp',
 };
@@ -53,6 +54,7 @@ const TOPIC_TONE_MAP = {
   education: 'icon-education',
   history: 'icon-history',
   publishing: 'icon-publishing',
+  religion: 'icon-religion',
   utility: 'icon-utility',
   nlp: 'icon-nlp',
 };
@@ -104,6 +106,11 @@ const ICON_SHAPES = {
   publishing: [
     ['path', { d: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z' }],
     ['path', { d: 'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z' }],
+  ],
+  religion: [
+    ['path', { d: 'M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20' }],
+    ['path', { d: 'M12 6v7' }],
+    ['path', { d: 'M9.5 8.5h5' }],
   ],
   education: [
     ['path', { d: 'M22 10v6M2 10l10-5 10 5-10 5-10-5Z' }],
@@ -562,6 +569,19 @@ async function loadSites() {
       },
       onSearchText: (query) => {
         state.activeTopic = 'all';
+        state.searchQuery = String(query || '');
+        if (elements.searchInput) {
+          elements.searchInput.value = state.searchQuery;
+        }
+        if (elements.searchClear) {
+          elements.searchClear.hidden = state.searchQuery.length === 0;
+        }
+        renderTopicFilters();
+        renderProjects();
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+      },
+      onFilterIntersection: (topic, query) => {
+        state.activeTopic = String(topic || 'all').toLowerCase();
         state.searchQuery = String(query || '');
         if (elements.searchInput) {
           elements.searchInput.value = state.searchQuery;
