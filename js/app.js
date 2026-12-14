@@ -19,6 +19,106 @@ const TOPIC_DISPLAY_MAP = {
   nlp: 'NLP',
 };
 
+const PROJECT_ICON_MAP = {
+  'bach-docs': 'music',
+  'kinderchess': 'chess',
+  'culinary-tool': 'culinary',
+  'homeschool-tool': 'printer',
+  'vocab-to-anki': 'cards',
+  'bom-lifespan': 'timeline',
+  'nlp-easy-reader': 'nlp',
+  'english-syntax-vocab-tool': 'nlp',
+  'figures-of-speech': 'history',
+  'bom-essays': 'history',
+  'gazelem-press': 'publishing',
+  'runic-reflections': 'publishing',
+  'mr-gospel-study': 'publishing',
+  'gospel-article-integration': 'publishing',
+};
+
+const TOPIC_ICON_MAP = {
+  all: 'grid',
+  music: 'music',
+  education: 'education',
+  history: 'history',
+  publishing: 'publishing',
+  utility: 'utility',
+  nlp: 'nlp',
+};
+
+const TOPIC_TONE_MAP = {
+  music: 'icon-music',
+  education: 'icon-education',
+  history: 'icon-history',
+  publishing: 'icon-publishing',
+  utility: 'icon-utility',
+  nlp: 'icon-nlp',
+};
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+const ICON_SHAPES = {
+  grid: [
+    ['rect', { x: '3', y: '3', width: '7', height: '7', rx: '1.5' }],
+    ['rect', { x: '14', y: '3', width: '7', height: '7', rx: '1.5' }],
+    ['rect', { x: '3', y: '14', width: '7', height: '7', rx: '1.5' }],
+    ['rect', { x: '14', y: '14', width: '7', height: '7', rx: '1.5' }],
+  ],
+  music: [
+    ['path', { d: 'M9 18V5l12-2v13' }],
+    ['circle', { cx: '6', cy: '18', r: '3' }],
+    ['circle', { cx: '18', cy: '16', r: '3' }],
+  ],
+  chess: [
+    ['path', { d: 'm2 6 4 6 6-7 6 7 4-6-2 12H4L2 6Z' }],
+    ['path', { d: 'M5 20h14' }],
+  ],
+  culinary: [
+    ['path', { d: 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2' }],
+    ['path', { d: 'M7 2v20' }],
+    ['path', { d: 'M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7' }],
+  ],
+  printer: [
+    ['path', { d: 'M6 9V2h12v7' }],
+    ['path', { d: 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2' }],
+    ['rect', { x: '6', y: '14', width: '12', height: '8' }],
+  ],
+  cards: [
+    ['rect', { x: '3', y: '6', width: '14', height: '14', rx: '2' }],
+    ['path', { d: 'M7 6V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2' }],
+    ['path', { d: 'M7 12h6M7 16h4' }],
+  ],
+  timeline: [
+    ['circle', { cx: '12', cy: '12', r: '9' }],
+    ['path', { d: 'M12 7v5l3.5 2' }],
+  ],
+  nlp: [
+    ['path', { d: 'm12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z' }],
+  ],
+  history: [
+    ['path', { d: 'M3 22h18M4 18h16M6 18v-7M10 18v-7M14 18v-7M18 18v-7' }],
+    ['path', { d: 'M12 2 3 7v2h18V7l-9-5Z' }],
+  ],
+  publishing: [
+    ['path', { d: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z' }],
+    ['path', { d: 'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z' }],
+  ],
+  education: [
+    ['path', { d: 'M22 10v6M2 10l10-5 10 5-10 5-10-5Z' }],
+    ['path', { d: 'M6 12v5c3 3 9 3 12 0v-5' }],
+  ],
+  utility: [
+    ['path', { d: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z' }],
+  ],
+  globe: [
+    ['circle', { cx: '12', cy: '12', r: '10' }],
+    ['path', { d: 'M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z' }],
+  ],
+  external: [
+    ['path', { d: 'M7 17 17 7M7 7h10v10' }],
+  ],
+};
+
 const state = {
   sites: [],
   generatedAt: null,
@@ -62,6 +162,67 @@ function formatDate(isoString) {
   }).format(date);
 }
 
+function createSvgIcon(name, size = 16) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('aria-hidden', 'true');
+
+  if (name === 'github') {
+    svg.setAttribute('fill', 'currentColor');
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute(
+      'd',
+      'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z'
+    );
+    svg.appendChild(path);
+    return svg;
+  }
+
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.9');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+
+  const shapes = ICON_SHAPES[name] || ICON_SHAPES.globe;
+  for (const [tag, attrs] of shapes) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [key, val] of Object.entries(attrs)) {
+      node.setAttribute(key, val);
+    }
+    svg.appendChild(node);
+  }
+  return svg;
+}
+
+function resolveProjectIcon(site) {
+  if (PROJECT_ICON_MAP[site.name]) {
+    return PROJECT_ICON_MAP[site.name];
+  }
+  for (const topic of site.topics || []) {
+    const key = String(topic).trim().toLowerCase();
+    if (TOPIC_ICON_MAP[key]) return TOPIC_ICON_MAP[key];
+  }
+  return 'globe';
+}
+
+function resolveProjectTone(site) {
+  for (const topic of site.topics || []) {
+    const key = String(topic).trim().toLowerCase();
+    if (TOPIC_TONE_MAP[key]) return TOPIC_TONE_MAP[key];
+  }
+  return 'icon-default';
+}
+
+function resolveLanguageColor(language) {
+  if (!language) return 'var(--text-muted)';
+  if (LANGUAGE_COLORS[language]) return LANGUAGE_COLORS[language];
+  const base = String(language).split('(')[0].trim();
+  return LANGUAGE_COLORS[base] || 'var(--text-muted)';
+}
+
 function initThemeToggle() {
   const btn = elements.themeToggle;
   if (!btn) return;
@@ -84,24 +245,6 @@ function initThemeToggle() {
       // Ignore storage errors in restricted browsing contexts.
     }
   });
-}
-
-function createExternalArrowIcon() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('width', '14');
-  svg.setAttribute('height', '14');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M7 17 17 7M7 7h10v10');
-  svg.appendChild(path);
-  return svg;
 }
 
 function collectTopicCounts(sites) {
@@ -134,6 +277,9 @@ function renderTopicFilters() {
     btn.dataset.topic = topic;
     btn.setAttribute('aria-pressed', String(state.activeTopic === topic));
 
+    const iconName = TOPIC_ICON_MAP[topic] || 'globe';
+    const icon = createSvgIcon(iconName, 13);
+
     const labelSpan = document.createElement('span');
     labelSpan.textContent = topic === 'all' ? 'All' : formatTopicLabel(topic);
 
@@ -141,7 +287,7 @@ function renderTopicFilters() {
     countSpan.className = 'pill-count';
     countSpan.textContent = String(count);
 
-    btn.append(labelSpan, countSpan);
+    btn.append(icon, labelSpan, countSpan);
     btn.addEventListener('click', () => {
       state.activeTopic = topic;
       renderTopicFilters();
@@ -196,6 +342,14 @@ function buildProjectCard(site) {
   const top = document.createElement('div');
   top.className = 'card-top';
 
+  const headingGroup = document.createElement('div');
+  headingGroup.className = 'card-heading-group';
+
+  const iconBadge = document.createElement('span');
+  iconBadge.className = `card-icon ${resolveProjectTone(site)}`;
+  iconBadge.setAttribute('aria-hidden', 'true');
+  iconBadge.appendChild(createSvgIcon(resolveProjectIcon(site), 17));
+
   const heading = document.createElement('h3');
   heading.className = 'card-title';
   const titleLink = document.createElement('a');
@@ -205,6 +359,8 @@ function buildProjectCard(site) {
   titleLink.textContent = site.title || site.name;
   heading.appendChild(titleLink);
 
+  headingGroup.append(iconBadge, heading);
+
   const dateSpan = document.createElement('span');
   dateSpan.className = 'card-date';
   dateSpan.textContent = formatDate(site.pushed_at);
@@ -212,7 +368,7 @@ function buildProjectCard(site) {
     dateSpan.title = `Last pushed ${site.pushed_at}`;
   }
 
-  top.append(heading, dateSpan);
+  top.append(headingGroup, dateSpan);
 
   const desc = document.createElement('p');
   desc.className = 'card-desc';
@@ -242,7 +398,7 @@ function buildProjectCard(site) {
     langBadge.className = 'lang-badge';
     const dot = document.createElement('span');
     dot.className = 'lang-dot';
-    dot.style.backgroundColor = LANGUAGE_COLORS[site.language] || 'var(--text-muted)';
+    dot.style.backgroundColor = resolveLanguageColor(site.language);
     const langText = document.createElement('span');
     langText.textContent = site.language;
     langBadge.append(dot, langText);
@@ -258,14 +414,17 @@ function buildProjectCard(site) {
   openBtn.target = '_blank';
   openBtn.rel = 'noopener noreferrer';
   openBtn.textContent = 'Open Site';
-  openBtn.appendChild(createExternalArrowIcon());
+  openBtn.appendChild(createSvgIcon('external', 14));
 
   const sourceLink = document.createElement('a');
   sourceLink.className = 'card-source-link';
   sourceLink.href = site.html_url;
   sourceLink.target = '_blank';
   sourceLink.rel = 'noopener noreferrer';
-  sourceLink.textContent = 'Source';
+  sourceLink.appendChild(createSvgIcon('github', 14));
+  const sourceLabel = document.createElement('span');
+  sourceLabel.textContent = 'Source';
+  sourceLink.appendChild(sourceLabel);
 
   actions.append(openBtn, sourceLink);
 

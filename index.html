@@ -91,33 +91,80 @@
               Email
             </a>
           </div>
-
-          <p class="hero-meta">
-            <span id="hero-site-count">—</span> Live Static Sites · Zero Trackers · Auto-Synced Daily
-          </p>
         </div>
 
-        <figure class="hero-portrait-wrap">
-          <img
-            src="assets/prof_pic.jpg"
-            alt="Portrait of Mike Russell"
-            class="hero-portrait"
-            width="420"
-            height="470"
-            loading="eager"
-          >
-        </figure>
+        <aside class="hero-card" aria-label="Profile overview">
+          <div class="hero-card-header">
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Auto-Synced Daily
+            </span>
+            <span class="hero-card-domain">michaelrussell4.github.io</span>
+          </div>
+
+          <ul class="hero-metrics">
+            <li class="hero-metric">
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="metric-title"><strong id="hero-site-count">—</strong> Live Static Tools</div>
+                <div class="metric-sub">GitHub Pages · Zero Trackers</div>
+              </div>
+            </li>
+
+            <li class="hero-metric">
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="metric-title">8+ Years Engineering</div>
+                <div class="metric-sub">Python · Kubernetes · ML · Analytics</div>
+              </div>
+            </li>
+
+            <li class="hero-metric">
+              <span class="metric-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="metric-title">M.S. Computer Science</div>
+                <div class="metric-sub">Weber State · CompTIA Security+</div>
+              </div>
+            </li>
+          </ul>
+        </aside>
       </div>
     </section>
 
     <section id="projects" class="section projects-section">
       <div class="container">
         <div class="section-header projects-header">
-          <div>
-            <h2>Live Projects &amp; Utilities</h2>
-            <p class="section-sub">
-              Auto-indexed static web apps hosted on GitHub Pages — ad-free, local-first, and built for everyday utility.
-            </p>
+          <div class="section-heading-row">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+            </span>
+            <div>
+              <h2>Live Projects &amp; Utilities</h2>
+              <p class="section-sub">
+                Auto-indexed static web apps hosted on GitHub Pages — ad-free, local-first, and built for everyday utility.
+              </p>
+            </div>
           </div>
           <div class="projects-meta-controls">
             <span id="sync-meta" class="sync-badge">Loading catalog…</span>
@@ -173,12 +220,20 @@
       </div>
     </section>
 
-    <section id="experience" class="section">
+    <section id="experience" class="section section-tinted">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2>Experience</h2>
-            <p class="section-sub">8+ years engineering data platforms, machine learning pipelines, and mission-critical software.</p>
+          <div class="section-heading-row">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+              </svg>
+            </span>
+            <div>
+              <h2>Experience</h2>
+              <p class="section-sub">8+ years engineering data platforms, machine learning pipelines, and mission-critical software.</p>
+            </div>
           </div>
         </div>
 
@@ -188,7 +243,13 @@
             <div class="timeline-content">
               <div class="timeline-top">
                 <h3>Data Scientist — <span class="org">Invictus (Red River)</span></h3>
-                <span class="timeline-date">Apr 2026 – Present</span>
+                <span class="timeline-date">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                  </svg>
+                  Apr 2026 – Present
+                </span>
               </div>
               <p>
                 Reverse-engineers complex Python and Kubernetes microservices architectures, builds ELK Stack and Palantir Foundry analytics dashboards, and automates team documentation and Jira/Confluence workflows.
@@ -201,7 +262,13 @@
             <div class="timeline-content">
               <div class="timeline-top">
                 <h3>Senior Data Scientist — <span class="org">SAIC</span></h3>
-                <span class="timeline-date">May 2025 – Apr 2026</span>
+                <span class="timeline-date">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                  </svg>
+                  May 2025 – Apr 2026
+                </span>
               </div>
               <p>
                 Designed ETL pipelines, custom Python transforms, React interfaces, and interactive D3.js visualizations on Palantir Foundry for executive decision-making.
@@ -214,7 +281,13 @@
             <div class="timeline-content">
               <div class="timeline-top">
                 <h3>Sr. Principal Software Engineer &amp; Data Intelligence Team Lead — <span class="org">BAE Systems</span></h3>
-                <span class="timeline-date">Jul 2022 – May 2025</span>
+                <span class="timeline-date">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                  </svg>
+                  Jul 2022 – May 2025
+                </span>
               </div>
               <p>
                 Built Python/SQL data infrastructure, customer-facing Plotly Dash dashboards, and LLM/ML solutions while mentoring engineering teams.
@@ -227,7 +300,13 @@
             <div class="timeline-content">
               <div class="timeline-top">
                 <h3>Computer Scientist — <span class="org">U.S. Air Force</span></h3>
-                <span class="timeline-date">Jul 2018 – Jul 2022</span>
+                <span class="timeline-date">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <path d="M16 2v4M8 2v4M3 10h18"></path>
+                  </svg>
+                  Jul 2018 – Jul 2022
+                </span>
               </div>
               <p>
                 Developed C# applications and custom communication protocol libraries for aircraft line-replaceable units; reverse-engineered legacy systems and designed custom data transfer cables.
@@ -241,18 +320,37 @@
     <section id="credentials" class="section">
       <div class="container">
         <div class="section-header">
-          <div>
-            <h2>Skills, Education &amp; Certifications</h2>
-            <p class="section-sub">Technical foundations across systems engineering, data infrastructure, and applied NLP.</p>
+          <div class="section-heading-row">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+                <path d="m2 17 10 5 10-5M2 12l10 5 10-5"></path>
+              </svg>
+            </span>
+            <div>
+              <h2>Skills, Education &amp; Certifications</h2>
+              <p class="section-sub">Technical foundations across systems engineering, data infrastructure, and applied NLP.</p>
+            </div>
           </div>
         </div>
 
         <div class="credentials-grid">
           <div class="panel">
-            <h3>Core Stack</h3>
+            <h3 class="panel-heading">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              Core Stack
+            </h3>
             <div class="stack-groups">
               <div class="stack-group">
-                <span class="stack-label">Languages</span>
+                <span class="stack-label">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m16 18 6-6-6-6M8 6l-6 6 6 6"></path>
+                  </svg>
+                  Languages
+                </span>
                 <ul class="chip-list">
                   <li>Python</li>
                   <li>SQL</li>
@@ -263,7 +361,14 @@
               </div>
 
               <div class="stack-group">
-                <span class="stack-label">Infrastructure &amp; DevOps</span>
+                <span class="stack-label">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="8" rx="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2"></rect>
+                    <path d="M6 6h.01M6 18h.01"></path>
+                  </svg>
+                  Infrastructure &amp; DevOps
+                </span>
                 <ul class="chip-list">
                   <li>Docker</li>
                   <li>Kubernetes</li>
@@ -273,7 +378,13 @@
               </div>
 
               <div class="stack-group">
-                <span class="stack-label">Data, Analytics &amp; ML</span>
+                <span class="stack-label">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                  Data, Analytics &amp; ML
+                </span>
                 <ul class="chip-list">
                   <li>Palantir Foundry</li>
                   <li>ELK Stack</li>
@@ -285,7 +396,13 @@
           </div>
 
           <div class="panel">
-            <h3>Education &amp; Certification</h3>
+            <h3 class="panel-heading">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              Education &amp; Certification
+            </h3>
             <ul class="edu-list">
               <li class="edu-item">
                 <div class="edu-top">
@@ -306,7 +423,15 @@
 
               <li class="edu-item edu-cert">
                 <div class="edu-top">
-                  <strong>CompTIA Security+ (SY0-701)</strong>
+                  <strong class="cert-title">
+                    <span class="cert-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                      </svg>
+                    </span>
+                    CompTIA Security+ (SY0-701)
+                  </strong>
                   <span class="edu-date">Jun 2026</span>
                 </div>
                 <p class="edu-school">Certification</p>

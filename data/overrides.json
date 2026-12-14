@@ -41,7 +41,8 @@
   },
   "mr-gospel-study": {
     "title": "Gospel Study Journal",
-    "topics": ["publishing", "history"]
+    "topics": ["publishing", "history"],
+    "language": "Python"
   },
   "nlp-easy-reader": {
     "title": "WordLab K–9",
@@ -49,7 +50,8 @@
   },
   "runic-reflections": {
     "title": "Runic Reflections",
-    "topics": ["publishing"]
+    "topics": ["publishing"],
+    "language": "Python (Pelican)"
   },
   "vocab-to-anki": {
     "title": "Vocab-to-Anki Studio",

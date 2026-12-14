@@ -271,6 +271,7 @@ def build_site_record(
 
     gh_topics = _normalize_topics(repo.get("topics") or [])
     topics = gh_topics if gh_topics else _normalize_topics(override.get("topics") or [])
+    language = str(override.get("language") or "").strip() or repo.get("language")
 
     return {
         "name": name,
@@ -278,7 +279,7 @@ def build_site_record(
         "url": resolve_pages_url(repo, override, username, token),
         "description": description,
         "topics": topics,
-        "language": repo.get("language"),
+        "language": language,
         "pushed_at": repo.get("pushed_at"),
         "html_url": repo.get("html_url"),
     }
