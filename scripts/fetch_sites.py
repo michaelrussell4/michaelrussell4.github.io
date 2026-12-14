@@ -1,4 +1,4 @@
-"""Fetch public GitHub Pages repositories and generate data/sites.json."""
+"""Fetch public GitHub Pages sites and account analytics into data/sites.json."""
 
 from __future__ import annotations
 
@@ -19,6 +19,8 @@ OVERRIDES_PATH = ROOT_DIR / "data" / "overrides.json"
 OUTPUT_PATH = ROOT_DIR / "data" / "sites.json"
 
 API_BASE = "https://api.github.com"
+GRAPHQL_URL = f"{API_BASE}/graphql"
+
 ACRONYMS = {
     "ai": "AI",
     "anki": "Anki",
@@ -36,11 +38,89 @@ ACRONYMS = {
 }
 LOWERCASE_WORDS = {"a", "an", "and", "for", "in", "of", "on", "the", "to"}
 
+NON_CODE_LANGUAGES = {"Rich Text Format"}
+GENERATED_HTML_THRESHOLD = 2_000_000
+HYGIENE_NOTE = (
+    "Excludes Rich Text Format archives and generated EPUB HTML blobs "
+    "(> 2 MB/repo) so volume reflects authored source code."
+)
+FALLBACK_LANG_COLORS = {
+    "Python": "#3572A5",
+    "TypeScript": "#3178C6",
+    "JavaScript": "#F1E05A",
+    "HTML": "#E34C26",
+    "CSS": "#563D7C",
+    "Astro": "#FF5A03",
+    "Shell": "#89E051",
+    "PowerShell": "#012456",
+    "Java": "#B07219",
+    "Jupyter Notebook": "#DA5B0B",
+    "Jinja": "#A52A22",
+    "Makefile": "#427819",
+    "Dockerfile": "#384D54",
+}
+MONTH_ABBR = {
+    "01": "Jan",
+    "02": "Feb",
+    "03": "Mar",
+    "04": "Apr",
+    "05": "May",
+    "06": "Jun",
+    "07": "Jul",
+    "08": "Aug",
+    "09": "Sep",
+    "10": "Oct",
+    "11": "Nov",
+    "12": "Dec",
+}
 
-def github_get_json(
-    url: str, token: str = "", *, allow_not_found: bool = False
-) -> Any:
-    """Perform a GET request against the GitHub REST API and return parsed JSON."""
+GRAPHQL_ANALYTICS_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
+      totalCount
+      nodes {
+        name
+        isArchived
+        pushedAt
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+              color
+            }
+          }
+        }
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              history {
+                totalCount
+              }
+            }
+          }
+        }
+      }
+    }
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+            weekday
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def _github_headers(token: str = "") -> dict[str, str]:
     headers = {
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
@@ -48,8 +128,14 @@ def github_get_json(
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    return headers
 
-    request = Request(url, headers=headers)
+
+def github_get_json(
+    url: str, token: str = "", *, allow_not_found: bool = False
+) -> Any:
+    """Perform a GET request against the GitHub REST API and return parsed JSON."""
+    request = Request(url, headers=_github_headers(token))
     try:
         with urlopen(request, timeout=20) as response:
             return json.loads(response.read().decode("utf-8"))
@@ -62,6 +148,27 @@ def github_get_json(
         ) from exc
     except URLError as exc:
         raise RuntimeError(f"Network error requesting {url}: {exc.reason}") from exc
+
+
+def github_graphql(
+    query: str, variables: dict[str, Any], token: str = ""
+) -> dict[str, Any] | None:
+    """Execute a GitHub GraphQL query and return the data dict or None on error."""
+    if not token:
+        return None
+    headers = _github_headers(token)
+    headers["Content-Type"] = "application/json"
+    body = json.dumps({"query": query, "variables": variables}).encode("utf-8")
+    request = Request(GRAPHQL_URL, data=body, headers=headers, method="POST")
+    try:
+        with urlopen(request, timeout=25) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except (HTTPError, URLError, ValueError):
+        return None
+    if not isinstance(payload, dict) or payload.get("errors"):
+        return None
+    data = payload.get("data")
+    return data if isinstance(data, dict) else None
 
 
 def fetch_owner_repos(username: str, token: str = "") -> list[dict[str, Any]]:
@@ -140,7 +247,6 @@ def extract_first_readme_paragraph(md_text: str) -> str:
     if not md_text:
         return ""
 
-    # Strip fenced code blocks before splitting into paragraph blocks.
     stripped_md = re.sub(r"```[\s\S]*?```", "", md_text)
     blocks = re.split(r"\r?\n\s*\r?\n", stripped_md)
 
@@ -149,7 +255,6 @@ def extract_first_readme_paragraph(md_text: str) -> str:
         if not lines:
             continue
 
-        # Skip headings, horizontal rules, tables, and pure-badge/HTML blocks.
         first = lines[0]
         if first.startswith("#") or re.fullmatch(r"[-*_]{3,}", first):
             continue
@@ -242,13 +347,257 @@ def _normalize_topics(raw_topics: list[Any]) -> list[str]:
     return normalized
 
 
-def load_overrides(path: Path = OVERRIDES_PATH) -> dict[str, dict[str, Any]]:
-    """Load optional curated display titles and fallback topic overrides."""
+def load_json_file(path: Path) -> dict[str, Any]:
+    """Load a JSON object file if it exists, otherwise return an empty dict."""
     if not path.exists():
         return {}
-    with path.open("r", encoding="utf-8") as handle:
-        data = json.load(handle)
-    return data if isinstance(data, dict) else {}
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def load_overrides(path: Path = OVERRIDES_PATH) -> dict[str, dict[str, Any]]:
+    """Load optional curated display titles, topics, and language overrides."""
+    return load_json_file(path)
+
+
+def is_clean_language_entry(name: str, byte_size: int) -> bool:
+    """Return True if a GitHub language breakdown entry represents authored code."""
+    if name in NON_CODE_LANGUAGES:
+        return False
+    if name == "HTML" and byte_size > GENERATED_HTML_THRESHOLD:
+        return False
+    return byte_size > 0
+
+
+def clean_repo_languages(
+    lang_edges: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Filter non-code formats and generated HTML blobs from a repo's languages."""
+    cleaned: list[dict[str, Any]] = []
+    for edge in lang_edges:
+        name = str(edge.get("name") or "").strip()
+        size = int(edge.get("size") or 0)
+        color = edge.get("color") or FALLBACK_LANG_COLORS.get(name, "#64748b")
+        if name and is_clean_language_entry(name, size):
+            cleaned.append({"name": name, "size": size, "color": color})
+    cleaned.sort(key=lambda item: item["size"], reverse=True)
+    return cleaned
+
+
+def _rest_repo_languages(
+    username: str, repo_name: str, token: str = ""
+) -> list[dict[str, Any]]:
+    """Fetch language byte breakdown for a repository via the REST API."""
+    payload = github_get_json(
+        f"{API_BASE}/repos/{username}/{repo_name}/languages",
+        token,
+        allow_not_found=True,
+    )
+    if not isinstance(payload, dict):
+        return []
+    edges = [
+        {
+            "name": lang,
+            "size": int(size),
+            "color": FALLBACK_LANG_COLORS.get(lang, "#64748b"),
+        }
+        for lang, size in payload.items()
+        if isinstance(size, (int, float))
+    ]
+    return clean_repo_languages(edges)
+
+
+def _summarize_calendar(
+    calendar_weeks: list[list[list[Any]]]
+) -> tuple[int, int, dict[str, Any], list[dict[str, Any]]]:
+    """Compute total contributions, active days, peak day, and monthly totals."""
+    total = 0
+    active_days = 0
+    peak_day = {"date": None, "count": 0}
+    monthly_totals: dict[str, int] = {}
+
+    for week in calendar_weeks:
+        for day in week:
+            if len(day) < 2:
+                continue
+            date_str = str(day[0])
+            count = int(day[1] or 0)
+            total += count
+            if count > 0:
+                active_days += 1
+            if count > peak_day["count"]:
+                peak_day = {"date": date_str, "count": count}
+            month_key = date_str[:7]
+            if len(month_key) == 7:
+                monthly_totals[month_key] = monthly_totals.get(month_key, 0) + count
+
+    monthly = [
+        {
+            "month": month_key,
+            "label": MONTH_ABBR.get(month_key[5:7], month_key[5:7]),
+            "count": monthly_totals[month_key],
+        }
+        for month_key in sorted(monthly_totals)
+    ]
+    return total, active_days, peak_day, monthly
+
+
+def collect_account_telemetry(
+    username: str,
+    raw_repos: list[dict[str, Any]],
+    existing_data: dict[str, Any],
+    token: str = "",
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+    """Collect repo language/commit telemetry and account-wide analytics."""
+    existing_analytics = (
+        existing_data.get("analytics")
+        if isinstance(existing_data.get("analytics"), dict)
+        else {}
+    )
+    existing_sites = {
+        s.get("name"): s
+        for s in (existing_data.get("sites") or [])
+        if isinstance(s, dict) and s.get("name")
+    }
+
+    gql_data = github_graphql(
+        GRAPHQL_ANALYTICS_QUERY, {"login": username}, token=token
+    )
+    user_data = (gql_data or {}).get("user") if isinstance(gql_data, dict) else None
+
+    owned_repos_telemetry: dict[str, dict[str, Any]] = {}
+    calendar_weeks: list[list[list[Any]]] = []
+
+    if isinstance(user_data, dict):
+        nodes = (user_data.get("repositories") or {}).get("nodes") or []
+        for node in nodes:
+            if not isinstance(node, dict) or not node.get("name"):
+                continue
+            raw_edges = [
+                {
+                    "name": (edge.get("node") or {}).get("name"),
+                    "color": (edge.get("node") or {}).get("color"),
+                    "size": edge.get("size"),
+                }
+                for edge in ((node.get("languages") or {}).get("edges") or [])
+            ]
+            commits = (
+                ((node.get("defaultBranchRef") or {}).get("target") or {})
+                .get("history", {})
+                .get("totalCount")
+            )
+            owned_repos_telemetry[node["name"]] = {
+                "commits": int(commits or 0),
+                "languages": clean_repo_languages(raw_edges),
+            }
+
+        cal = (user_data.get("contributionsCollection") or {}).get(
+            "contributionCalendar"
+        ) or {}
+        raw_weeks = cal.get("weeks") or []
+        for week in raw_weeks:
+            days = [
+                [
+                    day.get("date"),
+                    int(day.get("contributionCount") or 0),
+                    int(day.get("weekday") or 0),
+                ]
+                for day in (week.get("contributionDays") or [])
+                if day.get("date")
+            ]
+            if days:
+                calendar_weeks.append(days)
+
+    # Fallback to REST languages across public non-fork owned repos if GraphQL unavailable.
+    owned_rest = [
+        r for r in raw_repos if not r.get("fork") and not r.get("private")
+    ]
+    if not owned_repos_telemetry:
+        for repo in owned_rest:
+            rname = repo["name"]
+            prev = existing_sites.get(rname, {})
+            owned_repos_telemetry[rname] = {
+                "commits": int(prev.get("commits") or 0),
+                "languages": _rest_repo_languages(username, rname, token),
+            }
+
+    # Preserve previous contribution calendar if GraphQL returned empty or zero contributions.
+    cal_total, active_days, peak_day, monthly = _summarize_calendar(calendar_weeks)
+    if (not calendar_weeks or cal_total == 0) and existing_analytics.get(
+        "calendar_weeks"
+    ):
+        calendar_weeks = existing_analytics["calendar_weeks"]
+        cal_total, active_days, peak_day, monthly = _summarize_calendar(calendar_weeks)
+
+    # Aggregate cleaned source-code languages across all owned non-fork repos.
+    lang_agg: dict[str, dict[str, Any]] = {}
+    total_bytes = 0
+    total_commits = 0
+    for repo_name, info in owned_repos_telemetry.items():
+        total_commits += int(info.get("commits") or 0)
+        for lang in info.get("languages") or []:
+            lname = lang["name"]
+            lsize = int(lang["size"])
+            total_bytes += lsize
+            bucket = lang_agg.setdefault(
+                lname,
+                {
+                    "name": lname,
+                    "color": lang["color"],
+                    "bytes": 0,
+                    "repo_count": 0,
+                    "repos": [],
+                },
+            )
+            bucket["bytes"] += lsize
+            bucket["repo_count"] += 1
+            bucket["repos"].append((lsize, repo_name))
+
+    if total_commits == 0 and existing_analytics.get("summary"):
+        total_commits = int(
+            existing_analytics["summary"].get("total_commits_owned") or 0
+        )
+
+    languages_list = []
+    for item in lang_agg.values():
+        sorted_repos = [
+            rname for _, rname in sorted(item["repos"], reverse=True)[:5]
+        ]
+        share_pct = round((item["bytes"] / total_bytes) * 100, 1) if total_bytes else 0.0
+        languages_list.append(
+            {
+                "name": item["name"],
+                "color": item["color"],
+                "bytes": item["bytes"],
+                "repo_count": item["repo_count"],
+                "share_pct": share_pct,
+                "repos": sorted_repos,
+            }
+        )
+    languages_list.sort(
+        key=lambda x: (x["repo_count"], x["bytes"]), reverse=True
+    )
+
+    analytics = {
+        "hygiene_note": HYGIENE_NOTE,
+        "summary": {
+            "public_owned_repos": max(len(owned_repos_telemetry), len(owned_rest)),
+            "total_commits_owned": total_commits,
+            "contributions_12m": cal_total,
+            "active_days_12m": active_days,
+            "peak_day": peak_day,
+            "languages_count": len(languages_list),
+            "total_code_bytes": total_bytes,
+        },
+        "languages": languages_list,
+        "monthly_contributions": monthly,
+        "calendar_weeks": calendar_weeks,
+    }
+    return owned_repos_telemetry, analytics
 
 
 def build_site_record(
@@ -256,6 +605,7 @@ def build_site_record(
     overrides: dict[str, dict[str, Any]],
     username: str = USERNAME,
     token: str = "",
+    repo_telemetry: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Transform a raw GitHub repository object into a hub site entry."""
     name = repo["name"]
@@ -273,6 +623,15 @@ def build_site_record(
     topics = gh_topics if gh_topics else _normalize_topics(override.get("topics") or [])
     language = str(override.get("language") or "").strip() or repo.get("language")
 
+    telemetry = repo_telemetry or {}
+    cleaned_langs = [
+        item["name"] for item in (telemetry.get("languages") or [])[:4]
+    ]
+    if not cleaned_langs and language:
+        base_lang = language.split("(")[0].strip()
+        if base_lang and base_lang not in NON_CODE_LANGUAGES:
+            cleaned_langs = [base_lang]
+
     return {
         "name": name,
         "title": title,
@@ -280,32 +639,46 @@ def build_site_record(
         "description": description,
         "topics": topics,
         "language": language,
+        "languages": cleaned_langs,
+        "commits": int(telemetry.get("commits") or 0),
         "pushed_at": repo.get("pushed_at"),
         "html_url": repo.get("html_url"),
     }
 
 
 def main() -> None:
-    """Fetch eligible GitHub Pages sites and write data/sites.json."""
+    """Fetch eligible GitHub Pages sites and account analytics into data/sites.json."""
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     overrides = load_overrides()
+    existing_data = load_json_file(OUTPUT_PATH)
     raw_repos = fetch_owner_repos(USERNAME, token)
 
-    eligible = [repo for repo in raw_repos if filter_repo(repo, USERNAME)]
-    sites = [build_site_record(repo, overrides, USERNAME, token) for repo in eligible]
-    sites.sort(
-        key=lambda item: (item.get("pushed_at") or "", item["name"].lower()),
-        reverse=True,
+    repo_telemetry_map, analytics = collect_account_telemetry(
+        USERNAME, raw_repos, existing_data, token=token
     )
-    # Keep tie-breaking deterministic ascending by name when pushed_at matches.
+
+    eligible = [repo for repo in raw_repos if filter_repo(repo, USERNAME)]
+    sites = [
+        build_site_record(
+            repo,
+            overrides,
+            USERNAME,
+            token,
+            repo_telemetry=repo_telemetry_map.get(repo["name"]),
+        )
+        for repo in eligible
+    ]
     sites.sort(key=lambda item: item["name"].lower())
     sites.sort(key=lambda item: item.get("pushed_at") or "", reverse=True)
+
+    analytics["summary"]["live_sites_count"] = len(sites)
 
     payload = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "owner": USERNAME,
         "count": len(sites),
         "sites": sites,
+        "analytics": analytics,
     }
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -313,7 +686,13 @@ def main() -> None:
         json.dump(payload, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
 
-    print(f"Wrote {len(sites)} GitHub Pages sites to {OUTPUT_PATH}")
+    summary = analytics["summary"]
+    print(
+        f"Wrote {len(sites)} GitHub Pages sites + analytics "
+        f"({summary['public_owned_repos']} owned repos, "
+        f"{summary['contributions_12m']} 12m contributions, "
+        f"{summary['languages_count']} source languages) to {OUTPUT_PATH}"
+    )
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
+import { initAnalytics } from './analytics.js';
+
 const LANGUAGE_COLORS = {
   Python: '#3572A5',
   TypeScript: '#3178C6',
@@ -551,6 +553,27 @@ async function loadSites() {
 
     renderTopicFilters();
     renderProjects();
+    initAnalytics(payload, {
+      onFilterTopic: (topic) => {
+        state.activeTopic = String(topic || 'all').toLowerCase();
+        renderTopicFilters();
+        renderProjects();
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+      },
+      onSearchText: (query) => {
+        state.activeTopic = 'all';
+        state.searchQuery = String(query || '');
+        if (elements.searchInput) {
+          elements.searchInput.value = state.searchQuery;
+        }
+        if (elements.searchClear) {
+          elements.searchClear.hidden = state.searchQuery.length === 0;
+        }
+        renderTopicFilters();
+        renderProjects();
+        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    });
   } catch (error) {
     console.error('Failed to load sites.json:', error);
     if (elements.syncMeta) {
