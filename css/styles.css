@@ -253,7 +253,7 @@ html[data-theme="dark"] .icon-moon {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-columns: minmax(0, 1fr) 345px;
   gap: 2.5rem;
   align-items: center;
 }
@@ -366,6 +366,7 @@ html[data-theme="dark"] .btn-primary {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .status-dot {
@@ -633,6 +634,7 @@ html[data-theme="dark"] .topic-pill[aria-pressed="true"] {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
   padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -891,6 +893,7 @@ html[data-theme="dark"] .btn-card-primary:hover {
 }
 
 .viz-panel {
+  min-width: 0;
   padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1300,13 +1303,14 @@ html[data-theme="dark"] .btn-card-primary:hover {
 /* Domain x Tech Matrix */
 .matrix-wrap {
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .matrix-grid {
   display: grid;
   gap: 0.35rem;
   align-items: center;
-  min-width: 340px;
+  min-width: 300px;
 }
 
 .matrix-corner {
@@ -1540,6 +1544,7 @@ html[data-theme="dark"] .matrix-lvl-4 {
 }
 
 .panel {
+  min-width: 0;
   padding: 1.35rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);

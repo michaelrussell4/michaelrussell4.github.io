@@ -322,6 +322,7 @@ function getFilteredSites() {
       site.name,
       site.description,
       site.language,
+      ...(site.languages || []),
       ...siteTopics,
     ]
       .filter(Boolean)
