@@ -1,0 +1,184 @@
+{
+  "generated_at": "2026-12-14T22:23:38Z",
+  "owner": "michaelrussell4",
+  "count": 14,
+  "sites": [
+    {
+      "name": "homeschool-tool",
+      "title": "Homeschool Print Studio",
+      "url": "https://michaelrussell4.github.io/homeschool-tool/",
+      "description": "Homeschool Print Studio — zero-backend, ad-free printable worksheet generator",
+      "topics": [
+        "education",
+        "utility"
+      ],
+      "language": "JavaScript",
+      "pushed_at": "2026-12-14T21:24:56Z",
+      "html_url": "https://github.com/michaelrussell4/homeschool-tool"
+    },
+    {
+      "name": "culinary-tool",
+      "title": "Hearth & Bench",
+      "url": "https://michaelrussell4.github.io/culinary-tool/",
+      "description": "Kitchen, meal-to-grocery planner, world recipes, and zero-tracker local utilities.",
+      "topics": [
+        "utility"
+      ],
+      "language": "TypeScript",
+      "pushed_at": "2026-12-14T21:00:25Z",
+      "html_url": "https://github.com/michaelrussell4/culinary-tool"
+    },
+    {
+      "name": "bach-docs",
+      "title": "J.S. Bach Compendium",
+      "url": "https://michaelrussell4.github.io/bach-docs/",
+      "description": "The Ultimate Johann Sebastian Bach Compendium: BWV catalog, Top-5 performers, hosted MP3s & sheet music PDFs, biography, map, letters, and analytics.",
+      "topics": [
+        "music",
+        "history"
+      ],
+      "language": "TypeScript",
+      "pushed_at": "2026-12-14T20:42:58Z",
+      "html_url": "https://github.com/michaelrussell4/bach-docs"
+    },
+    {
+      "name": "vocab-to-anki",
+      "title": "Vocab-to-Anki Studio",
+      "url": "https://michaelrussell4.github.io/vocab-to-anki/",
+      "description": "Static, local-first vocabulary lookup and client-side Anki .apkg flashcard generator",
+      "topics": [
+        "education",
+        "utility"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-12-14T20:34:28Z",
+      "html_url": "https://github.com/michaelrussell4/vocab-to-anki"
+    },
+    {
+      "name": "bom-essays",
+      "title": "Book of Mormon Essays",
+      "url": "https://michaelrussell4.github.io/bom-essays/",
+      "description": "AI-assisted, primary-source essays on the Book of Mormon and Latter-day Saint history.",
+      "topics": [
+        "history",
+        "publishing"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-12-14T02:34:06Z",
+      "html_url": "https://github.com/michaelrussell4/bom-essays"
+    },
+    {
+      "name": "figures-of-speech",
+      "title": "Figures of Speech",
+      "url": "https://michaelrussell4.github.io/figures-of-speech/",
+      "description": "Primary-source historical profiles challenging modern presentism and caricature",
+      "topics": [
+        "history",
+        "publishing"
+      ],
+      "language": "Astro",
+      "pushed_at": "2026-12-12T22:46:33Z",
+      "html_url": "https://github.com/michaelrussell4/figures-of-speech"
+    },
+    {
+      "name": "gazelem-press",
+      "title": "Gazelem Press",
+      "url": "https://michaelrussell4.github.io/gazelem-press/",
+      "description": "Minimalist EPUB and historical text publishing showcase.",
+      "topics": [
+        "publishing"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-12-05T02:37:45Z",
+      "html_url": "https://github.com/michaelrussell4/gazelem-press"
+    },
+    {
+      "name": "bom-lifespan",
+      "title": "Book of Mormon Lifespan Explorer",
+      "url": "https://michaelrussell4.github.io/bom-lifespan/",
+      "description": "Book of Mormon Lifespan Explorer & Chronology Visualizer",
+      "topics": [
+        "history",
+        "education"
+      ],
+      "language": "TypeScript",
+      "pushed_at": "2026-11-13T23:19:29Z",
+      "html_url": "https://github.com/michaelrussell4/bom-lifespan"
+    },
+    {
+      "name": "mr-gospel-study",
+      "title": "Gospel Study Journal",
+      "url": "https://michaelrussell4.github.io/mr-gospel-study/",
+      "description": "Gospel Study Journal & Scripture Research Library by Michael Garrett Russell",
+      "topics": [
+        "publishing",
+        "history"
+      ],
+      "language": "Rich Text Format",
+      "pushed_at": "2026-11-08T20:27:02Z",
+      "html_url": "https://github.com/michaelrussell4/mr-gospel-study"
+    },
+    {
+      "name": "kinderchess",
+      "title": "KinderChess",
+      "url": "https://michaelrussell4.github.io/kinderchess/",
+      "description": "Kid-friendly interactive chess learning tool.",
+      "topics": [
+        "education"
+      ],
+      "language": "TypeScript",
+      "pushed_at": "2026-11-08T15:18:01Z",
+      "html_url": "https://github.com/michaelrussell4/kinderchess"
+    },
+    {
+      "name": "nlp-easy-reader",
+      "title": "WordLab K–9",
+      "url": "https://michaelrussell4.github.io/nlp-easy-reader/",
+      "description": "Interactive K-9 English reading & morphology learning lab powered by spaCy, NLTK, CMUdict, and wordfreq",
+      "topics": [
+        "education",
+        "nlp"
+      ],
+      "language": "Python",
+      "pushed_at": "2026-11-07T17:00:49Z",
+      "html_url": "https://github.com/michaelrussell4/nlp-easy-reader"
+    },
+    {
+      "name": "runic-reflections",
+      "title": "Runic Reflections",
+      "url": "https://michaelrussell4.github.io/runic-reflections/",
+      "description": "Original poetry, short stories, and philosophical essays.",
+      "topics": [
+        "publishing"
+      ],
+      "language": "HTML",
+      "pushed_at": "2026-10-04T23:35:46Z",
+      "html_url": "https://github.com/michaelrussell4/runic-reflections"
+    },
+    {
+      "name": "gospel-article-integration",
+      "title": "LDS Gospel Study Archive",
+      "url": "https://michaelrussell4.github.io/gospel-article-integration/",
+      "description": "Welcome to your LDS Gospel Study Archive! This is a modern, premium static web application designed to host, index, and explore your personal gospel journal articles while integrating them with the LDS standard works…",
+      "topics": [
+        "publishing"
+      ],
+      "language": "Rich Text Format",
+      "pushed_at": "2026-05-31T22:41:52Z",
+      "html_url": "https://github.com/michaelrussell4/gospel-article-integration"
+    },
+    {
+      "name": "english-syntax-vocab-tool",
+      "title": "English Syntax & Vocabulary Lab",
+      "url": "https://michaelrussell4.github.io/english-syntax-vocab-tool/",
+      "description": "A premium, interactive web application that bridges classic literature, natural language processing, and historical linguistics to teach English syntax and etymological vocabulary. Hosted entirely as a static site on…",
+      "topics": [
+        "education",
+        "nlp"
+      ],
+      "language": "JavaScript",
+      "pushed_at": "2026-05-31T22:41:16Z",
+      "html_url": "https://github.com/michaelrussell4/english-syntax-vocab-tool"
+    }
+  ]
+}

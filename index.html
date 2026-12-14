@@ -1,323 +1,335 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<title>Michael Russell - Portfolio</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link rel="icon" href="Images/portfolio-fav.png" type="image/png" sizes="16x16">
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css?family=Archivo%7CIBM+Plex+Mono%7CMonoton%7CPress+Start+2P%7CTitillium+Web" rel="stylesheet">
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
-<!-- W3.CSS -->
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<!-- W3.JS -->
-<script src="https://www.w3schools.com/lib/w3.js"></script>
-<!-- Portfolio style -->
-<link rel="stylesheet" href="Style/portfolio-style.css">
-<!-- Portfolio script --> 
-<script src="Script/portfolio-script.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mike Russell — Software Engineer &amp; Data Scientist</title>
+  <meta name="description" content="Personal portfolio and auto-updating GitHub Pages project hub for Mike Russell (Michael Garrett Russell): software engineer, data scientist, and builder of zero-bloat web tools.">
+  <meta property="og:title" content="Mike Russell — Software Engineer &amp; Data Scientist">
+  <meta property="og:description" content="Zero-tracker portfolio and auto-synced hub of open-source static web tools for education, writing, history, music, and everyday utilities.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelrussell4.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-<!-- Sidebar page navigation -->
-<div id="sidebar" class="w3-display-container w3-sidebar w3-card w3-bar-block w3-hide-medium w3-hide-small foremost-layer w3-animate-left">
-	<button id="sidebar-exit-button" class="w3-button w3-xlarge w3-display-topright slow-hov-trans" onclick="w3.hide('#sidebar'), w3.show('#sidebar-button')">&times;</button>
-	<h2><a href="#" class="w3-bar-item w3-button font-retrogame sub-button-purple">&#x3c;MR&#x3e;</a></h2>
-	<h3><a href="#me" class="w3-bar-item w3-button font-heading slow-hov-trans">Me</a></h3>
-	<!--<h3><a href="#projects" class="w3-bar-item w3-button font-heading slow-hov-trans">Projects</a></h3>-->
-	<h3><a href="#contact" class="w3-bar-item w3-button font-heading slow-hov-trans">Contact</a></h3>
-</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Mike Russell Home">
+        <span class="brand-mark" aria-hidden="true">MR</span>
+        <span class="brand-name">Mike Russell</span>
+      </a>
 
-<div id="sidebar-button" class="w3-top w3-hide-medium w3-hide-small">
-	<button class="w3-button w3-xxlarge w3-animate-left" onclick="w3.show('#sidebar'), w3.hide('#sidebar-button')">&#9776;</button>
-</div>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Skills &amp; Education</a>
+      </nav>
 
-<!-- Mobile page navigation -->
-<div class="w3-card w3-bar-block w3-theme-l1-opacity-min w3-hide-large w3-center foremost-layer w3-animate-top">
-	<h2><a href="#" class="w3-bar-item w3-button font-retrogame w3-hover-text-white w3-hover-theme w3-center w3-theme w3-mobile">&#x3c;MR&#x3e;</a></h2>
-	<h3><a href="#me" class="w3-bar-item w3-button font-heading w3-mobile hover-purple">Me</a></h3>
-	<h3><a href="#projects" class="w3-bar-item w3-button font-heading w3-mobile hover-purple">Projects</a></h3>
-	<h3><a href="#contact" class="w3-bar-item w3-button font-heading w3-mobile hover-purple">Contact</a></h3>
-</div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        title="Toggle light/dark theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
 
-<!-- Main content -->
-<div id="background-container" class="w3-row">
-	<div class="w3-row">
-		<div class="w3-display-container w3-hide-medium w3-hide-small">
-			<img id="main-background-image" class="w3-grayscale-min" 
-				src="Images/laptop-background.jpg" alt="A laptop on a desk">
-			<div class="w3-padding w3-display-middle">
-				<h1 class="w3-card font-heading w3-theme w3-padding w3-animate-left">Hi. I'm Mike Russell</h1>
-				<h2 class="w3-card font-heading w3-theme-purple w3-padding w3-animate-right">Welcome to my portfolio</h2>
-			</div>
-		</div>
-		<div class="w3-container w3-hide-large w3-padding">
-			<div class="w3-padding">
-				<h1 class="w3-card font-heading w3-theme w3-padding w3-center w3-animate-left">Hi. I'm Mike Russell</h1>
-				<h2 class="w3-card font-heading w3-theme-purple w3-padding w3-center w3-animate-right">Welcome to my portfolio</h2>
-			</div>
-		</div>
-	</div>
-	<div id="main-content" class="w3-row">
-		<div class="w3-container w3-padding-24 w3-row">
-<!-- Me section-->
-			<div class="w3-col m2"><p> </p> </div>
-			<div id="me" class="my-cards w3-row w3-white w3-padding-large w3-col m8">
-				<div class="w3-row">
-					<div class="w3-col m8">
-						<h1 class="font-heading w3-theme-border-bottom w3-padding">Me</h1>
-						<p class="font-subtext w3-large">
-							I enjoy working with data, especially since today there are more tools than ever to make this work effective and fast. Some tools I use are machine learning algorithms, Pandas, Numpy, Sklearn, and many others which allow me to competently assess data and discover helpful trends and patterns which are can lend powerful predictors and useful insights. My Master's thesis entailed an in-depth and demonstrative study comparing feature-engineering techniques applied on unstructured, natural text data. My passion is in cleaning, sorting, and finding order in data—which we have plenty of owing to the continually increasing storage capacities of technology. 
-Among many skills and lessons I've learned, one of the most valuable is my experience solving hard problems. Whether it has to do with math, huge data, organization, etc., I'm confident in my ability to find a solution and learn whatever I need to learn to accomplish the task.
-						</p>
-					</div>
-					<div class="w3-col m4 w3-margin-bottom w3-padding w3-center diagonal-bar-blue w3-round">
-						<img id="profile-image" class="w3-circle" src="Images/prof_pic.jpg" alt="Picture of me">
-					</div>
-				</div>
-				<div class="w3-row">
-					<!--
-						<button onclick="pullDownCard('me-more-info')" id="me-btn" class="w3-btn w3-block w3-center sub-button-blue">&#9660;</button>
-					-->
-						<div id="me-more-info" class="w3-container w3-padding">
-						<button onclick="accordianPullDown('me-more-my-skills')" class="w3-animate-right w3-btn w3-block font-heading w3-xlarge w3-margin me-button w3-animate-right sub-button-bar-purple">My Skills</button>
-						<div id="me-more-my-skills" class="font-subtext w3-large w3-padding w3-hide">
-							<h3 class="font-heading">Languages & Fluency</h3>
-							<div class="w3-padding">
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-blue w3-round-xlarge" style="width:100%">Python</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:94%">C#</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:93%">Java</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:85%">SQL</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:85%">JavaScript</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:80%">HTML</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:75%">CSS</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:75%">C</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:70%">C++</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:48%">MIPS Assembly</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:46%">x86 Assembly</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:45%">JQuery</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:40%">PHP</div>
-								</div>
-								<div class="w3-light-grey w3-round-xlarge w3-margin">
-									<div class="w3-container w3-green w3-round-xlarge" style="width:35%">VBA</div>
-								</div>
-							</div>
-							<h3 class="font-heading">Technologies</h3>
-							<div class="w3-padding w3-responsive">
-								<table class="w3-table w3-bordered">
-									<tr>
-										<th class="w3-center">Technology</th>
-										<th>Description</th>
-									</tr>
-									<tr>
-										<td class="w3-center">
-											<img src="Images/sklearn.png" alt="Sklearn logo" class="image-logo">
-											<h4>Scikit Learn</h4>
-										</td>
-										<td>
-											I've used Sklearn's libraries for data preprocessing, classification,
-											feature elimination, and much more.
-										</td>
-									</tr>
-									<tr>
-										<td class="w3-center">
-											<img src="Images/pandas.png" alt="Sklearn logo" class="image-logo">
-											<h4>Pandas</h4>
-										</td>
-										<td>
-											Pandas libraries are a Data Scientist's best friend. I am fluent
-											in using this library for DataFrames, Series, and their built-in functions.
-										</td>
-									</tr>
-									<tr>
-										<td class="w3-center">
-											<img src="Images/numpy.png" alt="NumPy logo" class="image-logo">
-											<h4>NumPy</h4>
-										</td>
-										<td>
-											Numpy is an Immensely helpful library for useful data structures
-											and mathematical functions for arrays. I use this tool in almost
-											every Data Science project I work on.
-										</td>
-									</tr>
-									<tr>
-										<td class="w3-center">
-											<img src="Images/spaCy.png" alt="spaCy logo" class="image-logo">
-											<h4>spaCy</h4>
-										</td>
-										<td>
-											spaCy offers natural language processing tools for huge data at
-											incredible speeds. Their libraries include preprocessing tools
-											and even pre-trained pipelines for processing and classification
-											of text including linguistic features like entity recognition,
-											part-of-speech identification, and syntactical dependency visualization.
-										</td>
-									</tr>
-									<tr>
-										<td class="w3-center">
-											<img src="Images/nltk.png" alt="NLTK logo" class="image-logo">
-											<h4>NLTK</h4>
-										</td>
-										<td>
-											Natural Language Toolkit offers tools similar to spaCy. When
-											paired with Sklearn's classification tools, NLTK can be a
-											very powerful and helpful tool in natural language processing.
-										</td>
-									</tr>
-									<tr>
-										<td class="w3-center">
-											<img src="Images/matplotlib.svg" alt="Matplotlib logo" class="image-logo">
-											<h4>Matplotlib</h4>
-										</td>
-										<td>
-											Matplotlib is the best visualization tool for charting, plotting,
-											and graphing. I use it in every notebook to help provide
-											asthetically pleasing visuals to depict data and results.
-										</td>
-									</tr>
-									<tr>
-										<td class="w3-center">
-											<img src="Images/jupyter.png" alt="Jupyter logo" class="image-logo">
-											<h4>Jupyter</h4>
-										</td>
-										<td>
-											Jupyter notebooks offer a clean solution to python
-											projects, especially data science ones. Organizations
-											like Google offer Jupyter-styled notebooks on Kaggle
-											and Google Colabs because of the clean and well-organized
-											structure they offer.
-										</td>
-									</tr>
-								</table>
-							</div>
-							<h3 class="font-heading">Problem Solving</h3>
-							<div class="w3-padding">
-								<p class="font-subtext">
-									As a Computer Science major and one who has professional experience in 
-									development, I have had my share of tough problems. I am determined and
-									passionate in finding solutions to problems in creative, clever ways. 
-								</p>
-							</div>
-						</div>
-						<button onclick="accordianPullDown('me-more-experience')" class="w3-animate-right w3-btn w3-block font-heading w3-xlarge w3-margin me-button w3-animate-left sub-button-bar-purple">My Experience</button>
-						<div id="me-more-experience" class="w3-responsive font-subtext w3-large w3-padding w3-hide">
-							<table class="w3-table w3-bordered">
-								<tr>
-									<th>Where</th>
-									<th>What</th>
-									<th>When</th>
-								</tr>
-								<tr>
-									<td class="w3-center">
-										<img src="Images/hafb-logo.jpeg" alt="HAFB logo" class="image-logo">
-										<h4>Hill Air Force Base - SMXG</h4>
-									</td>
-									<td>
-										Computer Science Internship. As a member of a Scrum team I worked
-										on several projects	including developing websites, redoing websites, 
-										building 3D-animations using Blender, and more. 
-									</td>
-									<td>July 2018 - current</td>
-								</tr>
-								<tr>
-									<td class="w3-center">
-										<img src="Images/blossomtree-logo.png" alt="Blossomtree Software logo" class="image-logo">
-										<h4>Blossomtree Software</h4>
-									</td>
-									<td>
-										I worked as a member of a small team developing a mobile app from 
-										the ground-up. This involved brainstorming app ideas, writing mock-ups,
-										wire-frames, developing back-end databases using Amazon Web Services, 
-										developing front-end interface, and integration. 
-									</td>
-									<td>April 2018 - July 2018</td>
-								</tr>
-							</table>
-						</div>
-						<button onclick="accordianPullDown('me-more-about-me')" class="w3-animate-right w3-btn w3-block font-heading w3-xlarge w3-margin me-button w3-animate-right sub-button-bar-purple">A Little More About Me</button>
-						<div id="me-more-about-me" class="font-subtext w3-large w3-padding w3-hide">
-							<h3 class="font-heading">My Bio</h3>
-							<p class="font-subtext w3-large">
-								I've grown up in Utah and now live here	with my family. Primarily, I'm a dad
-								and a husband, but I also have a long list of hobbies and passions from
-								mountain biking and rock climbing to piano and video games. I love learning
-								and trying new things. I'm not afraid of challenges, in fact, I thrive in them.
-							</p>
-							<table class="w3-table w3-center">
-								<tr class="w3-bar">
-									<td class="w3-padding-large">
-										<img alt="Family. Image from flaticon.com" class="icon-medium w3-circle" src="Images/family.png">
-									</td>
-									<td class="w3-padding-large">
-										<img alt="Piano keyboard. Image from flaticon.com" class="icon-medium" src="data:image/svg+xml;utf8;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBoZWlnaHQ9IjUxMnB4IiB2aWV3Qm94PSIwIDAgNDk2IDQ5NiIgd2lkdGg9IjUxMnB4Ij48cGF0aCBkPSJtNDE2IDQ4OGgtNjRjLTguODM5ODQ0IDAtMTYtNy4xNjAxNTYtMTYtMTZzNy4xNjAxNTYtMTYgMTYtMTZoNjR6bTAgMCIgZmlsbD0iIzczNjM1NyIvPjxwYXRoIGQ9Im0zNTIgNDU2Yy04LjgzOTg0NCAwLTE2IDcuMTYwMTU2LTE2IDE2czcuMTYwMTU2IDE2IDE2IDE2aDQwdi0zMnptMCAwIiBmaWxsPSIjOTk4Njc1Ii8+PHBhdGggZD0ibTQ0MCAyODBoNDh2MzJoLTQ4em0wIDAiIGZpbGw9IiM3MzYzNTciLz48cGF0aCBkPSJtNDQwIDI4MGgyNHYzMmgtMjR6bTAgMCIgZmlsbD0iIzk5ODY3NSIvPjxwYXRoIGQ9Im00ODggMjgwaC00ODB2LTI0OGMwLTEzLjI1NzgxMiAxMC43NDIxODgtMjQgMjQtMjRoNDMyYzEzLjI1NzgxMiAwIDI0IDEwLjc0MjE4OCAyNCAyNHptMCAwIiBmaWxsPSIjNGQ0ZDRkIi8+PHBhdGggZD0ibTQ0MCA4aC00MDhjLTEzLjI1NzgxMiAwLTI0IDEwLjc0MjE4OC0yNCAyNHYyNDhoNDU2di0yNDhjMC0xMy4yNTc4MTItMTAuNzQyMTg4LTI0LTI0LTI0em0wIDAiIGZpbGw9IiM2NjYiLz48cGF0aCBkPSJtMjE2IDQwaDQ4djMyaC00OHptMCAwIiBmaWxsPSIjOTExZDIyIi8+PHBhdGggZD0ibTIxNiA0MGgyNHYzMmgtMjR6bTAgMCIgZmlsbD0iI2MxMjcyZCIvPjxwYXRoIGQ9Im0xMzYgNDBoNDh2MzJoLTQ4em0wIDAiIGZpbGw9IiM5MTFkMjIiLz48cGF0aCBkPSJtMTM2IDQwaDI0djMyaC0yNHptMCAwIiBmaWxsPSIjYzEyNzJkIi8+PHBhdGggZD0ibTU2IDQwaDQ4djMyaC00OHptMCAwIiBmaWxsPSIjOTExZDIyIi8+PHBhdGggZD0ibTU2IDQwaDI0djMyaC0yNHptMCAwIiBmaWxsPSIjYzEyNzJkIi8+PHBhdGggZD0ibTggMTA0aDQ4MHYxNzZoLTQ4MHptMCAwIiBmaWxsPSIjY2NjIi8+PHBhdGggZD0ibTggMTA0aDQ1NnYxNzZoLTQ1NnptMCAwIiBmaWxsPSIjZTZlNmU2Ii8+PHBhdGggZD0ibTU2IDEwNGg0OHYxMjhoLTQ4em0wIDAiIGZpbGw9IiM2NjYiLz48cGF0aCBkPSJtNTYgMTA0aDI0djEyOGgtMjR6bTAgMCIgZmlsbD0iIzgwODA4MCIvPjxwYXRoIGQ9Im0xNjggMTA0aDQ4djEyOGgtNDh6bTAgMCIgZmlsbD0iIzY2NiIvPjxwYXRoIGQ9Im0xNjggMTA0aDI0djEyOGgtMjR6bTAgMCIgZmlsbD0iIzgwODA4MCIvPjxwYXRoIGQ9Im0yODAgMTA0aDQ4djEyOGgtNDh6bTAgMCIgZmlsbD0iIzY2NiIvPjxwYXRoIGQ9Im0yODAgMTA0aDI0djEyOGgtMjR6bTAgMCIgZmlsbD0iIzgwODA4MCIvPjxwYXRoIGQ9Im0zOTIgMTA0aDQ4djEyOGgtNDh6bTAgMCIgZmlsbD0iIzY2NiIvPjxwYXRoIGQ9Im0zOTIgMTA0aDI0djEyOGgtMjR6bTAgMCIgZmlsbD0iIzgwODA4MCIvPjxwYXRoIGQ9Im00ODggMjg4aC00ODBjLTQuNDE0MDYyIDAtOC0zLjU3NDIxOS04LTh2LTI0OGMwLTE3LjY0ODQzOCAxNC4zNTE1NjItMzIgMzItMzJoNDMyYzE3LjY0ODQzOCAwIDMyIDE0LjM1MTU2MiAzMiAzMnYyNDhjMCA0LjQyNTc4MS0zLjU4NTkzOCA4LTggOHptLTQ3Mi0xNmg0NjR2LTI0MGMwLTguODI0MjE5LTcuMTc1NzgxLTE2LTE2LTE2aC00MzJjLTguODI0MjE5IDAtMTYgNy4xNzU3ODEtMTYgMTZ6bTAgMCIvPjxwYXRoIGQ9Im04IDk2aDQ4MHYxNmgtNDgwem0wIDAiLz48cGF0aCBkPSJtMjg4IDMyaDE2MHYxNmgtMTYwem0wIDAiLz48cGF0aCBkPSJtMjg4IDY0aDE2MHYxNmgtMTYwem0wIDAiLz48cGF0aCBkPSJtMTA0IDgwaC00OGMtNC40MTQwNjIgMC04LTMuNTc0MjE5LTgtOHYtMzJjMC00LjQyNTc4MSAzLjU4NTkzOC04IDgtOGg0OGM0LjQxNDA2MiAwIDggMy41NzQyMTkgOCA4djMyYzAgNC40MjU3ODEtMy41ODU5MzggOC04IDh6bS00MC0xNmgzMnYtMTZoLTMyem0wIDAiLz48cGF0aCBkPSJtMTg0IDgwaC00OGMtNC40MTQwNjIgMC04LTMuNTc0MjE5LTgtOHYtMzJjMC00LjQyNTc4MSAzLjU4NTkzOC04IDgtOGg0OGM0LjQxNDA2MiAwIDggMy41NzQyMTkgOCA4djMyYzAgNC40MjU3ODEtMy41ODU5MzggOC04IDh6bS00MC0xNmgzMnYtMTZoLTMyem0wIDAiLz48cGF0aCBkPSJtMjY0IDgwaC00OGMtNC40MTQwNjIgMC04LTMuNTc0MjE5LTgtOHYtMzJjMC00LjQyNTc4MSAzLjU4NTkzOC04IDgtOGg0OGM0LjQxNDA2MiAwIDggMy41NzQyMTkgOCA4djMyYzAgNC40MjU3ODEtMy41ODU5MzggOC04IDh6bS00MC0xNmgzMnYtMTZoLTMyem0wIDAiLz48cGF0aCBkPSJtMTI4IDEwNGgxNnYxNzZoLTE2em0wIDAiLz48cGF0aCBkPSJtMjQwIDEwNGgxNnYxNzZoLTE2em0wIDAiLz48cGF0aCBkPSJtMzUyIDEwNGgxNnYxNzZoLTE2em0wIDAiLz48cGF0aCBkPSJtMTA0IDI0MGgtNDhjLTQuNDE0MDYyIDAtOC0zLjU3NDIxOS04LTh2LTEyOGMwLTQuNDI1NzgxIDMuNTg1OTM4LTggOC04aDQ4YzQuNDE0MDYyIDAgOCAzLjU3NDIxOSA4IDh2MTI4YzAgNC40MjU3ODEtMy41ODU5MzggOC04IDh6bS00MC0xNmgzMnYtMTEyaC0zMnptMCAwIi8+PHBhdGggZD0ibTcyIDIzMmgxNnY0OGgtMTZ6bTAgMCIvPjxwYXRoIGQ9Im0yMTYgMjQwaC00OGMtNC40MTQwNjIgMC04LTMuNTc0MjE5LTgtOHYtMTI4YzAtNC40MjU3ODEgMy41ODU5MzgtOCA4LThoNDhjNC40MTQwNjIgMCA4IDMuNTc0MjE5IDggOHYxMjhjMCA0LjQyNTc4MS0zLjU4NTkzOCA4LTggOHptLTQwLTE2aDMydi0xMTJoLTMyem0wIDAiLz48cGF0aCBkPSJtMTg0IDIzMmgxNnY0OGgtMTZ6bTAgMCIvPjxwYXRoIGQ9Im0zMjggMjQwaC00OGMtNC40MTQwNjIgMC04LTMuNTc0MjE5LTgtOHYtMTI4YzAtNC40MjU3ODEgMy41ODU5MzgtOCA4LThoNDhjNC40MTQwNjIgMCA4IDMuNTc0MjE5IDggOHYxMjhjMCA0LjQyNTc4MS0zLjU4NTkzOCA4LTggOHptLTQwLTE2aDMydi0xMTJoLTMyem0wIDAiLz48cGF0aCBkPSJtMjk2IDIzMmgxNnY0OGgtMTZ6bTAgMCIvPjxwYXRoIGQ9Im00NDAgMjQwaC00OGMtNC40MTQwNjIgMC04LTMuNTc0MjE5LTgtOHYtMTI4YzAtNC40MjU3ODEgMy41ODU5MzgtOCA4LThoNDhjNC40MTQwNjIgMCA4IDMuNTc0MjE5IDggOHYxMjhjMCA0LjQyNTc4MS0zLjU4NTkzOCA4LTggOHptLTQwLTE2aDMydi0xMTJoLTMyem0wIDAiLz48cGF0aCBkPSJtNDA4IDIzMmgxNnY0OGgtMTZ6bTAgMCIvPjxwYXRoIGQ9Im00ODggMzIwaC00OGMtNC40MTQwNjIgMC04LTMuNTc0MjE5LTgtOHYtMzJjMC00LjQyNTc4MSAzLjU4NTkzOC04IDgtOGg0OGM0LjQxNDA2MiAwIDggMy41NzQyMTkgOCA4djMyYzAgNC40MjU3ODEtMy41ODU5MzggOC04IDh6bS00MC0xNmgzMnYtMTZoLTMyem0wIDAiLz48cGF0aCBkPSJtMzM2IDQ4MGgtMjE2Yy0xNy42NDg0MzggMC0zMi0xNC4zNTE1NjItMzItMzJzMTQuMzUxNTYyLTMyIDMyLTMyaDEwNGM4LjgyNDIxOSAwIDE2LTcuMTc1NzgxIDE2LTE2cy03LjE3NTc4MS0xNi0xNi0xNmgtMjAwYy0xMy4yMzA0NjkgMC0yNC0xMC43Njk1MzEtMjQtMjRzMTAuNzY5NTMxLTI0IDI0LTI0aDQxNC40OTYwOTRjOS42NTYyNSAwIDE3LjUwMzkwNi03Ljg0NzY1NiAxNy41MDM5MDYtMTcuNTAzOTA2di02LjQ5NjA5NGgxNnY2LjQ5NjA5NGMwIDE4LjQ3MjY1Ni0xNS4wMjM0MzggMzMuNTAzOTA2LTMzLjUwMzkwNiAzMy41MDM5MDZoLTQxNC40OTYwOTRjLTQuNDA2MjUgMC04IDMuNTg1OTM4LTggOHMzLjU5Mzc1IDggOCA4aDIwMGMxNy42NDg0MzggMCAzMiAxNC4zNTE1NjIgMzIgMzJzLTE0LjM1MTU2MiAzMi0zMiAzMmgtMTA0Yy04LjgyNDIxOSAwLTE2IDcuMTc1NzgxLTE2IDE2czcuMTc1NzgxIDE2IDE2IDE2aDIxNnptMCAwIi8+PHBhdGggZD0ibTQxNiA0OTZoLTY0Yy0xMy4yMzA0NjkgMC0yNC0xMC43Njk1MzEtMjQtMjRzMTAuNzY5NTMxLTI0IDI0LTI0aDY0YzQuNDE0MDYyIDAgOCAzLjU3NDIxOSA4IDh2MzJjMCA0LjQyNTc4MS0zLjU4NTkzOCA4LTggOHptLTY0LTMyYy00LjQwNjI1IDAtOCAzLjU4NTkzOC04IDhzMy41OTM3NSA4IDggOGg1NnYtMTZ6bTAgMCIvPjxwYXRoIGQ9Im00MTYgNDY0aDQwdjE2aC00MHptMCAwIi8+PC9zdmc+Cg==" />
-									</td>
-									<td class="w3-padding-large">
-										<img alt="Book. Image from flaticon.com" class="icon-medium" src="data:image/svg+xml;utf8;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iaXNvLTg4NTktMSI/Pgo8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMTkuMC4wLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogNi4wMCBCdWlsZCAwKSAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0iQ2FwYV8xIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDU2Ljk5NyA1Ni45OTciIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDU2Ljk5NyA1Ni45OTc7IiB4bWw6c3BhY2U9InByZXNlcnZlIiB3aWR0aD0iNTEycHgiIGhlaWdodD0iNTEycHgiPgo8cGF0aCBzdHlsZT0iZmlsbDojNDI0QTYwOyIgZD0iTTQ2LjAwMiw1MS45OTdINy45OThWMGgzOC4wMDNjMS42NTUsMCwyLjk5NywxLjM0MiwyLjk5NywyLjk5N1Y0OSAgQzQ4Ljk5OCw1MC42NTUsNDcuNjU3LDUxLjk5Nyw0Ni4wMDIsNTEuOTk3eiIvPgo8cmVjdCB4PSIzNy45OTgiIHN0eWxlPSJmaWxsOiM3MzgzQkY7IiB3aWR0aD0iNSIgaGVpZ2h0PSI1MS45OTciLz4KPGc+Cgk8cmVjdCB4PSI3Ljk5OCIgeT0iMTcuMDA3IiBzdHlsZT0iZmlsbDojMjVBRTg4OyIgd2lkdGg9IjMwIiBoZWlnaHQ9IjE4Ii8+Cgk8cmVjdCB4PSI0Mi45OTgiIHk9IjE3LjAwNyIgc3R5bGU9ImZpbGw6IzI1QUU4ODsiIHdpZHRoPSI2IiBoZWlnaHQ9IjE4Ii8+CjwvZz4KPHBvbHlnb24gc3R5bGU9ImZpbGw6I0NDNEI0QzsiIHBvaW50cz0iMTcuOTk4LDU2Ljk5NyAxNC45OTgsNTQuOTk3IDExLjk5OCw1Ni45OTcgMTEuOTk4LDUxLjk5NyAxNy45OTgsNTEuOTk3ICIvPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8Zz4KPC9nPgo8L3N2Zz4K" />
-									</td>
-									<td class="w3-padding-large">
-										<img alt="Gamepad. Image from flaticon.com" class="icon-medium" src="data:image/svg+xml;utf8;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iaXNvLTg4NTktMSI/Pgo8IS0tIEdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMTkuMC4wLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogNi4wMCBCdWlsZCAwKSAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0iQ2FwYV8xIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDU3IDU3IiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA1NyA1NzsiIHhtbDpzcGFjZT0icHJlc2VydmUiIHdpZHRoPSI1MTJweCIgaGVpZ2h0PSI1MTJweCI+CjxwYXRoIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlOiMzODQ1NEY7c3Ryb2tlLXdpZHRoOjI7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6MTA7IiBkPSJNMjksMjcuNTI4di0xMi41ICBjMC0yLjQ3NSwyLjAyNS00LjUsNC41LTQuNWgwYzIuNDc1LDAsNC41LDIuMDI1LDQuNSw0LjV2My41YzAsMi4yLDEuOCw0LDQsNGgwYzIuMiwwLDQtMS44LDQtNHYtMTYiLz4KPHBhdGggc3R5bGU9ImZpbGw6I0NCRDREODsiIGQ9Ik00NS4yNDEsNTUuNDcxYy0xLjMwMywwLjAyMi01LjQ1Mi0wLjI2OC05LjMxNC0xLjMzMWMtNC41MTQtMS4yNDItMTAuMTIxLTEuMjM3LTE0LjYzNywwICBjLTMuODkyLDEuMDY2LTcuNTIxLDEuMzU0LTkuMzE0LDEuMzMxQzUuMTQyLDU1LjM4MywwLDQ4LjUyLDAsNDEuNDk5djBjMC03LjY4NCw2LjI4Ny0xMy45NzIsMTMuOTcyLTEzLjk3MmgyOS4yNzQgIEM1MC45MywyNy41MjgsNTcsMzMuODE1LDU3LDQxLjQ5OXYwQzU3LDQ4LjUyLDUyLjA3NSw1NS4zNTUsNDUuMjQxLDU1LjQ3MXoiLz4KPGxpbmUgc3R5bGU9ImZpbGw6bm9uZTtzdHJva2U6I0FGQjZCQjtzdHJva2Utd2lkdGg6MjtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxMDsiIHgxPSIyNyIgeTE9IjMxLjUyOCIgeDI9IjMxLjYzMiIgeTI9IjMxLjUyOCIvPgo8Y2lyY2xlIHN0eWxlPSJmaWxsOiM0M0IwNUM7IiBjeD0iMzYiIGN5PSI0MS41MjgiIHI9IjMiLz4KPGNpcmNsZSBzdHlsZT0iZmlsbDojREQzNTJFOyIgY3g9IjUwIiBjeT0iNDEuNTI4IiByPSIzIi8+CjxjaXJjbGUgc3R5bGU9ImZpbGw6I0VCQkExNjsiIGN4PSI0MyIgY3k9IjQ4LjUyOCIgcj0iMyIvPgo8Y2lyY2xlIHN0eWxlPSJmaWxsOiMzNjZEQjY7IiBjeD0iNDMiIGN5PSIzNC41MjgiIHI9IjMiLz4KPHBvbHlnb24gc3R5bGU9ImZpbGw6IzM4NDU0RjsiIHBvaW50cz0iMjIsMzguNTI4IDE4LDM4LjUyOCAxOCwzNC41MjggMTIsMzQuNTI4IDEyLDM4LjUyOCA4LDM4LjUyOCA4LDQ0LjUyOCAxMiw0NC41MjggMTIsNDguNTI4ICAgMTgsNDguNTI4IDE4LDQ0LjUyOCAyMiw0NC41MjggIi8+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+CjxnPgo8L2c+Cjwvc3ZnPgo=" />
-									</td>
-								</tr>
-							</table>
-						</div>
-						<button onclick="accordianPullDown('me-more-resume')" class="w3-animate-right w3-btn w3-block font-heading w3-xlarge w3-margin me-button w3-animate-left sub-button-bar-purple">My Resume</button>
-						<div id="me-more-resume" class="font-subtext w3-large w3-padding w3-hide w3-center">
-							<h4 class="font-heading">Here's My Resume</h4>
-							<a class="w3-padding" href="Resources/myResume.pdf" target="_blank">
-								<i class="download-link fas fa-file-download w3-jumbo w3-text-theme w3-hover-text-blue w3-padding"></i>
-							</a>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="w3-col m2"><p> </p> </div>
-<!-- Contact section -->
-			<div id="contact" class="w3-row w3-padding-large w3-theme-dark-purple-opacity">
-				<div class="w3-row">
-					<h1 class="font-heading w3-theme-border-bottom w3-padding">Contact</h1>
-					<div class="w3-center font-heading w3-large w3-margin break-word">
-						<h2><a href="#" class="w3-bar-item w3-button font-retrogame w3-hover-text-white w3-hover-theme sub-button-purple">&#x3c;MR&#x3e;</a></h2>
-						<h2 class="font-heading">Michael Russell</h2>
-						<a href="tel:+13852880971">385-288-0971</a><br>
-						<a href="mailto:mr.portfolio.contact@gmail.com?Subject=Hello.%20From%20your%20portfolio" target="_top">mr.portfolio.contact@gmail.com</a>
-					</div>
-					<div class="w3-margin-top w3-block w3-tiny w3-center">Icons made by <a href="https://www.flaticon.com/authors/smashicons" title="Smashicons">Smashicons</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> and <a href="https://www.freepik.com/" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a> are licensed by <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0" target="_blank">CC 3.0 BY</a></div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Portfolio &amp; Static Web Hub</p>
+          <h1>Mike Russell</h1>
+          <p class="hero-subtitle">Software Engineer · Data Scientist · Builder of Zero-Bloat Web Tools</p>
+          <p class="hero-bio">
+            Software engineer and data scientist with 8+ years of experience building data pipelines, machine learning systems, and internal analytics platforms. Passionate about first-principles engineering, reverse-engineering complex architectures, and creating fast, ad-free, open-source utilities for education, writing, music, and everyday life.
+          </p>
 
-<!-- W3 Code View -->
-<script src="https://www.w3schools.com/lib/w3codecolor.js"></script>
-<script>w3CodeColor();</script>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/michaelrussell4" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+              </svg>
+              GitHub
+            </a>
+            <a class="btn btn-secondary" href="https://linkedin.com/in/michaelrussell42" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              LinkedIn
+            </a>
+            <a class="btn btn-secondary" href="mailto:michael.russell.ut@gmail.com">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Email
+            </a>
+          </div>
 
+          <p class="hero-meta">
+            <span id="hero-site-count">—</span> Live Static Sites · Zero Trackers · Auto-Synced Daily
+          </p>
+        </div>
+
+        <figure class="hero-portrait-wrap">
+          <img
+            src="assets/prof_pic.jpg"
+            alt="Portrait of Mike Russell"
+            class="hero-portrait"
+            width="420"
+            height="470"
+            loading="eager"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header projects-header">
+          <div>
+            <h2>Live Projects &amp; Utilities</h2>
+            <p class="section-sub">
+              Auto-indexed static web apps hosted on GitHub Pages — ad-free, local-first, and built for everyday utility.
+            </p>
+          </div>
+          <div class="projects-meta-controls">
+            <span id="sync-meta" class="sync-badge">Loading catalog…</span>
+            <label class="sort-control" for="project-sort">
+              <span class="sr-only">Sort projects</span>
+              <select id="project-sort" aria-label="Sort projects">
+                <option value="updated">Recently Updated</option>
+                <option value="title">Title (A–Z)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Search projects, topics, or languages…"
+              aria-label="Search projects"
+              autocomplete="off"
+            >
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+            <button
+              type="button"
+              id="search-clear"
+              class="search-clear"
+              aria-label="Clear search"
+              hidden
+            >&times;</button>
+          </div>
+
+          <div id="topic-filters" class="topic-filters" role="group" aria-label="Filter projects by topic"></div>
+        </div>
+
+        <p id="results-status" class="results-status" aria-live="polite"></p>
+
+        <div id="projects-grid" class="projects-grid"></div>
+
+        <div id="empty-state" class="status-card" hidden>
+          <p>No projects match the current search or topic filter.</p>
+          <button type="button" id="reset-filters" class="btn btn-secondary">Reset filters</button>
+        </div>
+
+        <div id="error-state" class="status-card" hidden>
+          <p>Unable to load <code>data/sites.json</code>. Please verify the site data file is available or view repositories directly on <a href="https://github.com/michaelrussell4?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Experience</h2>
+            <p class="section-sub">8+ years engineering data platforms, machine learning pipelines, and mission-critical software.</p>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item timeline-item-current">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>Data Scientist — <span class="org">Invictus (Red River)</span></h3>
+                <span class="timeline-date">Apr 2026 – Present</span>
+              </div>
+              <p>
+                Reverse-engineers complex Python and Kubernetes microservices architectures, builds ELK Stack and Palantir Foundry analytics dashboards, and automates team documentation and Jira/Confluence workflows.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>Senior Data Scientist — <span class="org">SAIC</span></h3>
+                <span class="timeline-date">May 2025 – Apr 2026</span>
+              </div>
+              <p>
+                Designed ETL pipelines, custom Python transforms, React interfaces, and interactive D3.js visualizations on Palantir Foundry for executive decision-making.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>Sr. Principal Software Engineer &amp; Data Intelligence Team Lead — <span class="org">BAE Systems</span></h3>
+                <span class="timeline-date">Jul 2022 – May 2025</span>
+              </div>
+              <p>
+                Built Python/SQL data infrastructure, customer-facing Plotly Dash dashboards, and LLM/ML solutions while mentoring engineering teams.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>Computer Scientist — <span class="org">U.S. Air Force</span></h3>
+                <span class="timeline-date">Jul 2018 – Jul 2022</span>
+              </div>
+              <p>
+                Developed C# applications and custom communication protocol libraries for aircraft line-replaceable units; reverse-engineered legacy systems and designed custom data transfer cables.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="credentials" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Skills, Education &amp; Certifications</h2>
+            <p class="section-sub">Technical foundations across systems engineering, data infrastructure, and applied NLP.</p>
+          </div>
+        </div>
+
+        <div class="credentials-grid">
+          <div class="panel">
+            <h3>Core Stack</h3>
+            <div class="stack-groups">
+              <div class="stack-group">
+                <span class="stack-label">Languages</span>
+                <ul class="chip-list">
+                  <li>Python</li>
+                  <li>SQL</li>
+                  <li>C#</li>
+                  <li>JavaScript / React</li>
+                  <li>Bash / PowerShell</li>
+                </ul>
+              </div>
+
+              <div class="stack-group">
+                <span class="stack-label">Infrastructure &amp; DevOps</span>
+                <ul class="chip-list">
+                  <li>Docker</li>
+                  <li>Kubernetes</li>
+                  <li>Linux (Ubuntu)</li>
+                  <li>Git / CI-CD</li>
+                </ul>
+              </div>
+
+              <div class="stack-group">
+                <span class="stack-label">Data, Analytics &amp; ML</span>
+                <ul class="chip-list">
+                  <li>Palantir Foundry</li>
+                  <li>ELK Stack</li>
+                  <li>Plotly Dash</li>
+                  <li>NLP / ML (spaCy, NLTK, scikit-learn, PyTorch)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Education &amp; Certification</h3>
+            <ul class="edu-list">
+              <li class="edu-item">
+                <div class="edu-top">
+                  <strong>M.S. in Computer Science</strong>
+                  <span class="edu-date">Dec 2021</span>
+                </div>
+                <p class="edu-school">Weber State University · GPA: 3.8</p>
+                <p class="edu-detail">Thesis: <em>A Comparison of Natural Language Feature Engineering Techniques</em></p>
+              </li>
+
+              <li class="edu-item">
+                <div class="edu-top">
+                  <strong>B.S. in Computer Science</strong>
+                  <span class="edu-date">Jan 2019</span>
+                </div>
+                <p class="edu-school">Weber State University</p>
+              </li>
+
+              <li class="edu-item edu-cert">
+                <div class="edu-top">
+                  <strong>CompTIA Security+ (SY0-701)</strong>
+                  <span class="edu-date">Jun 2026</span>
+                </div>
+                <p class="edu-school">Certification</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mike Russell · Zero trackers · Zero ads · Vanilla HTML, CSS &amp; JS</p>
+      <div class="footer-links">
+        <a href="https://github.com/michaelrussell4" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/michaelrussell42" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:michael.russell.ut@gmail.com">Email</a>
+        <a href="https://github.com/michaelrussell4/michaelrussell4.github.io" target="_blank" rel="noopener noreferrer">Hub Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

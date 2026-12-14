@@ -1,0 +1,58 @@
+{
+  "bach-docs": {
+    "title": "J.S. Bach Compendium",
+    "topics": ["music", "history"]
+  },
+  "bom-essays": {
+    "title": "Book of Mormon Essays",
+    "topics": ["history", "publishing"]
+  },
+  "bom-lifespan": {
+    "title": "Book of Mormon Lifespan Explorer",
+    "topics": ["history", "education"]
+  },
+  "culinary-tool": {
+    "title": "Hearth & Bench",
+    "topics": ["utility"]
+  },
+  "english-syntax-vocab-tool": {
+    "title": "English Syntax & Vocabulary Lab",
+    "topics": ["education", "nlp"]
+  },
+  "figures-of-speech": {
+    "title": "Figures of Speech",
+    "topics": ["history", "publishing"]
+  },
+  "gazelem-press": {
+    "title": "Gazelem Press",
+    "topics": ["publishing"]
+  },
+  "gospel-article-integration": {
+    "title": "LDS Gospel Study Archive",
+    "topics": ["publishing"]
+  },
+  "homeschool-tool": {
+    "title": "Homeschool Print Studio",
+    "topics": ["education", "utility"]
+  },
+  "kinderchess": {
+    "title": "KinderChess",
+    "topics": ["education"]
+  },
+  "mr-gospel-study": {
+    "title": "Gospel Study Journal",
+    "topics": ["publishing", "history"]
+  },
+  "nlp-easy-reader": {
+    "title": "WordLab K–9",
+    "topics": ["education", "nlp"]
+  },
+  "runic-reflections": {
+    "title": "Runic Reflections",
+    "topics": ["publishing"]
+  },
+  "vocab-to-anki": {
+    "title": "Vocab-to-Anki Studio",
+    "topics": ["education", "utility"]
+  }
+}
