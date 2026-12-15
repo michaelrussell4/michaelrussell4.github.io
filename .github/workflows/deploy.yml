@@ -5,12 +5,25 @@ on:
     branches:
       - main
       - master
-  schedule:
-    - cron: '0 7 * * *'
+  repository_dispatch:
+    types: [project-published]
   workflow_dispatch:
+    inputs:
+      refresh_previews:
+        description: 'Preview thumbnail capture mode'
+        type: choice
+        default: 'missing'
+        options:
+          - missing
+          - all
+          - none
+      preview_targets:
+        description: 'Optional space-separated repo slugs to re-capture (e.g. chess-lens)'
+        type: string
+        default: ''
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -34,6 +47,67 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/fetch_sites.py
+
+      - name: Check whether preview capture is needed
+        id: check_previews
+        shell: bash
+        run: |
+          MODE="${{ github.event.inputs.refresh_previews || 'missing' }}"
+          TARGETS="${{ github.event.inputs.preview_targets || '' }}"
+
+          if [ -n "$TARGETS" ]; then
+            echo "needs_capture=true" >> "$GITHUB_OUTPUT"
+            echo "capture_args=$TARGETS" >> "$GITHUB_OUTPUT"
+          elif [ "$MODE" = "none" ]; then
+            echo "needs_capture=false" >> "$GITHUB_OUTPUT"
+            echo "capture_args=" >> "$GITHUB_OUTPUT"
+          elif [ "$MODE" = "all" ]; then
+            echo "needs_capture=true" >> "$GITHUB_OUTPUT"
+            echo "capture_args=" >> "$GITHUB_OUTPUT"
+          else
+            OUT=$(python scripts/capture_previews.py --local-catalog --check-missing)
+            echo "$OUT"
+            MISSING_COUNT=$(echo "$OUT" | awk -F= '/^MISSING_COUNT=/{print $2}')
+            if [ "${MISSING_COUNT:-0}" -gt 0 ]; then
+              echo "needs_capture=true" >> "$GITHUB_OUTPUT"
+              echo "capture_args=--missing-only" >> "$GITHUB_OUTPUT"
+            else
+              echo "needs_capture=false" >> "$GITHUB_OUTPUT"
+              echo "capture_args=" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Cache Playwright browsers
+        if: steps.check_previews.outputs.needs_capture == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-1
+
+      - name: Install Playwright & Pillow
+        if: steps.check_previews.outputs.needs_capture == 'true'
+        run: |
+          pip install --quiet playwright pillow
+          python -m playwright install chromium --with-deps
+
+      - name: Capture missing or requested preview thumbnails
+        if: steps.check_previews.outputs.needs_capture == 'true'
+        run: python scripts/capture_previews.py --local-catalog ${{ steps.check_previews.outputs.capture_args }}
+
+      - name: Commit newly captured preview thumbnails
+        if: steps.check_previews.outputs.needs_capture == 'true'
+        shell: bash
+        run: |
+          if [ -n "$(git status --porcelain assets/previews)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/previews
+            git commit -m "Update automated preview thumbnails [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push origin "HEAD:${{ github.ref_name }}"
+          else
+            echo "Preview thumbnails already up to date."
+          fi
 
       - name: Assemble static site artifact
         run: |
