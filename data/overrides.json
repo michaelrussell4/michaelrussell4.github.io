@@ -36,6 +36,14 @@
     "title": "KinderChess",
     "topics": ["education"]
   },
+  "learn-eme": {
+    "title": "Early Modern English Folio",
+    "topics": ["education", "history"]
+  },
+  "mortgage-investment-analysis-tool": {
+    "title": "Mortgage vs. VOO Analyzer",
+    "topics": ["utility"]
+  },
   "mr-gospel-study": {
     "title": "Gospel Study Journal",
     "topics": ["religion", "publishing"],
@@ -49,6 +57,10 @@
     "title": "Runic Reflections",
     "topics": ["publishing"],
     "language": "Python (Pelican)"
+  },
+  "snake": {
+    "title": "Snake Arcade Ultra",
+    "topics": ["games"]
   },
   "vocab-to-anki": {
     "title": "Vocab-to-Anki Studio",
