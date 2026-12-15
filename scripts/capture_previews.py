@@ -40,6 +40,13 @@ DUAL_THEME_CONFIG: dict[str, dict[str, Any]] = {
         },
         "wait_ms": 1200,
     },
+    "chess-lens": {
+        "localStorage": {
+            "light": {"chess_lens_theme": "light"},
+            "dark": {"chess_lens_theme": "dark"},
+        },
+        "wait_ms": 1400,
+    },
     "culinary-tool": {
         "toggle_btn": "#btn-theme-toggle",
         "attr": "data-theme",

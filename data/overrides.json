@@ -15,6 +15,10 @@
     "title": "Book of Mormon Lifespan Explorer",
     "topics": ["religion", "history", "education"]
   },
+  "chess-lens": {
+    "title": "ChessLens",
+    "topics": ["education", "games"]
+  },
   "culinary-tool": {
     "title": "Hearth & Bench",
     "topics": ["utility"]
