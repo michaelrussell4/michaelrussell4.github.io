@@ -15,9 +15,9 @@
     "title": "Hearth & Bench",
     "topics": ["utility"]
   },
-  "english-syntax-vocab-tool": {
-    "title": "English Syntax & Vocabulary Lab",
-    "topics": ["education", "nlp"]
+  "diff-checker": {
+    "title": "Diff Checker",
+    "topics": ["utility"]
   },
   "figures-of-speech": {
     "title": "Figures of Speech",
@@ -27,10 +27,6 @@
     "title": "Gazelem Press",
     "topics": ["publishing", "religion"],
     "extra_topics": ["religion"]
-  },
-  "gospel-article-integration": {
-    "title": "LDS Gospel Study Archive",
-    "topics": ["religion", "publishing"]
   },
   "homeschool-tool": {
     "title": "Homeschool Print Studio",

@@ -647,6 +647,28 @@ def build_site_record(
     }
 
 
+def is_site_live(url: str, timeout: int = 10) -> bool:
+    """Return False if a site URL responds with 404/410; fail open on transient errors."""
+    if os.environ.get("SKIP_LIVE_CHECK") == "1":
+        return True
+
+    headers = {"User-Agent": "michaelrussell4-hub-builder"}
+    for method in ("HEAD", "GET"):
+        request = Request(url, headers=headers, method=method)
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return 200 <= response.status < 400
+        except HTTPError as exc:
+            if method == "HEAD" and exc.code in (403, 405):
+                continue
+            if exc.code in (404, 410):
+                return False
+            return True
+        except (URLError, TimeoutError, ValueError):
+            return True
+    return True
+
+
 def main() -> None:
     """Fetch eligible GitHub Pages sites and account analytics into data/sites.json."""
     token = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -669,6 +691,13 @@ def main() -> None:
         )
         for repo in eligible
     ]
+    live_sites: list[dict[str, Any]] = []
+    for site in sites:
+        if is_site_live(site["url"]):
+            live_sites.append(site)
+        else:
+            print(f"Skipping non-live Pages site (404/410): {site['name']} ({site['url']})")
+    sites = live_sites
     sites.sort(key=lambda item: item["name"].lower())
     sites.sort(key=lambda item: item.get("pushed_at") or "", reverse=True)
 

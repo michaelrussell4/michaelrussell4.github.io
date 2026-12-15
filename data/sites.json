@@ -1,8 +1,45 @@
 {
-  "generated_at": "2026-12-14T23:22:22Z",
+  "generated_at": "2026-12-15T02:15:46Z",
   "owner": "michaelrussell4",
-  "count": 14,
+  "count": 13,
   "sites": [
+    {
+      "name": "kinderchess",
+      "title": "KinderChess",
+      "url": "https://michaelrussell4.github.io/kinderchess/",
+      "description": "Kid-friendly interactive chess learning tool.",
+      "topics": [
+        "education"
+      ],
+      "language": "TypeScript",
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "commits": 4,
+      "pushed_at": "2026-12-15T00:06:53Z",
+      "html_url": "https://github.com/michaelrussell4/kinderchess"
+    },
+    {
+      "name": "diff-checker",
+      "title": "Diff Checker",
+      "url": "https://michaelrussell4.github.io/diff-checker/",
+      "description": "Fast, local-first text, code, and JSON diff checker — zero backend, zero tracking.",
+      "topics": [
+        "utility"
+      ],
+      "language": "TypeScript",
+      "languages": [
+        "TypeScript",
+        "CSS",
+        "HTML"
+      ],
+      "commits": 1,
+      "pushed_at": "2026-12-14T23:31:17Z",
+      "html_url": "https://github.com/michaelrussell4/diff-checker"
+    },
     {
       "name": "bach-docs",
       "title": "J.S. Bach Compendium",
@@ -178,25 +215,6 @@
       "html_url": "https://github.com/michaelrussell4/mr-gospel-study"
     },
     {
-      "name": "kinderchess",
-      "title": "KinderChess",
-      "url": "https://michaelrussell4.github.io/kinderchess/",
-      "description": "Kid-friendly interactive chess learning tool.",
-      "topics": [
-        "education"
-      ],
-      "language": "TypeScript",
-      "languages": [
-        "TypeScript",
-        "JavaScript",
-        "HTML",
-        "CSS"
-      ],
-      "commits": 3,
-      "pushed_at": "2026-11-08T15:18:01Z",
-      "html_url": "https://github.com/michaelrussell4/kinderchess"
-    },
-    {
       "name": "nlp-easy-reader",
       "title": "WordLab K–9",
       "url": "https://michaelrussell4.github.io/nlp-easy-reader/",
@@ -231,70 +249,30 @@
       "commits": 346,
       "pushed_at": "2026-10-04T23:35:46Z",
       "html_url": "https://github.com/michaelrussell4/runic-reflections"
-    },
-    {
-      "name": "gospel-article-integration",
-      "title": "LDS Gospel Study Archive",
-      "url": "https://michaelrussell4.github.io/gospel-article-integration/",
-      "description": "Welcome to your LDS Gospel Study Archive! This is a modern, premium static web application designed to host, index, and explore your personal gospel journal articles while integrating them with the LDS standard works…",
-      "topics": [
-        "religion",
-        "publishing"
-      ],
-      "language": "Rich Text Format",
-      "languages": [
-        "JavaScript",
-        "Python",
-        "CSS",
-        "HTML"
-      ],
-      "commits": 2,
-      "pushed_at": "2026-05-31T22:41:52Z",
-      "html_url": "https://github.com/michaelrussell4/gospel-article-integration"
-    },
-    {
-      "name": "english-syntax-vocab-tool",
-      "title": "English Syntax & Vocabulary Lab",
-      "url": "https://michaelrussell4.github.io/english-syntax-vocab-tool/",
-      "description": "A premium, interactive web application that bridges classic literature, natural language processing, and historical linguistics to teach English syntax and etymological vocabulary. Hosted entirely as a static site on…",
-      "topics": [
-        "education",
-        "nlp"
-      ],
-      "language": "JavaScript",
-      "languages": [
-        "JavaScript",
-        "CSS",
-        "HTML",
-        "Python"
-      ],
-      "commits": 2,
-      "pushed_at": "2026-05-31T22:41:16Z",
-      "html_url": "https://github.com/michaelrussell4/english-syntax-vocab-tool"
     }
   ],
   "analytics": {
     "hygiene_note": "Excludes Rich Text Format archives and generated EPUB HTML blobs (> 2 MB/repo) so volume reflects authored source code.",
     "summary": {
-      "public_owned_repos": 21,
-      "total_commits_owned": 492,
-      "contributions_12m": 301,
+      "public_owned_repos": 22,
+      "total_commits_owned": 496,
+      "contributions_12m": 306,
       "active_days_12m": 76,
       "peak_day": {
         "date": "2026-12-14",
-        "count": 25
+        "count": 30
       },
-      "languages_count": 13,
-      "total_code_bytes": 4319660,
-      "live_sites_count": 14
+      "languages_count": 12,
+      "total_code_bytes": 4621828,
+      "live_sites_count": 13
     },
     "languages": [
       {
         "name": "Python",
         "color": "#3572A5",
-        "bytes": 2203943,
-        "repo_count": 17,
-        "share_pct": 51.0,
+        "bytes": 2226869,
+        "repo_count": 18,
+        "share_pct": 48.2,
         "repos": [
           "gazelem-press",
           "mr-gospel-study",
@@ -306,23 +284,23 @@
       {
         "name": "CSS",
         "color": "#663399",
-        "bytes": 225382,
-        "repo_count": 13,
-        "share_pct": 5.2,
+        "bytes": 267922,
+        "repo_count": 14,
+        "share_pct": 5.8,
         "repos": [
           "homeschool-tool",
           "gazelem-press",
           "english-syntax-vocab-tool",
-          "runic-reflections",
-          "gospel-article-integration"
+          "michaelrussell4.github.io",
+          "runic-reflections"
         ]
       },
       {
         "name": "HTML",
         "color": "#e34c26",
-        "bytes": 278406,
-        "repo_count": 11,
-        "share_pct": 6.4,
+        "bytes": 282962,
+        "repo_count": 12,
+        "share_pct": 6.1,
         "repos": [
           "gazelem-press",
           "runic-reflections",
@@ -334,27 +312,27 @@
       {
         "name": "JavaScript",
         "color": "#f1e05a",
-        "bytes": 432867,
+        "bytes": 503164,
         "repo_count": 9,
-        "share_pct": 10.0,
+        "share_pct": 10.9,
         "repos": [
           "homeschool-tool",
+          "michaelrussell4.github.io",
           "english-syntax-vocab-tool",
           "gospel-article-integration",
-          "gazelem-press",
-          "runic-reflections"
+          "gazelem-press"
         ]
       },
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "bytes": 938270,
-        "repo_count": 6,
-        "share_pct": 21.7,
+        "bytes": 1104211,
+        "repo_count": 7,
+        "share_pct": 23.9,
         "repos": [
           "bach-docs",
-          "culinary-tool",
           "kinderchess",
+          "culinary-tool",
           "bom-lifespan",
           "vocab-to-anki"
         ]
@@ -386,7 +364,7 @@
         "color": "#ff5a03",
         "bytes": 134352,
         "repo_count": 1,
-        "share_pct": 3.1,
+        "share_pct": 2.9,
         "repos": [
           "figures-of-speech"
         ]
@@ -396,7 +374,7 @@
         "color": "#89e051",
         "bytes": 43100,
         "repo_count": 1,
-        "share_pct": 1.0,
+        "share_pct": 0.9,
         "repos": [
           "j-hat"
         ]
@@ -406,19 +384,9 @@
         "color": "#a52a22",
         "bytes": 11212,
         "repo_count": 1,
-        "share_pct": 0.3,
+        "share_pct": 0.2,
         "repos": [
           "gazelem-press"
-        ]
-      },
-      {
-        "name": "Java",
-        "color": "#b07219",
-        "bytes": 4092,
-        "repo_count": 1,
-        "share_pct": 0.1,
-        "repos": [
-          "michaelrussell4.github.io"
         ]
       },
       {
@@ -506,7 +474,7 @@
       {
         "month": "2026-12",
         "label": "Dec",
-        "count": 82
+        "count": 87
       }
     ],
     "calendar_weeks": [
@@ -2442,7 +2410,7 @@
         ],
         [
           "2026-12-14",
-          25,
+          30,
           1
         ]
       ]
