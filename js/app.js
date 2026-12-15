@@ -349,6 +349,28 @@ function buildProjectCard(site) {
   const card = document.createElement('article');
   card.className = 'project-card';
 
+  const previewLink = document.createElement('a');
+  previewLink.className = 'card-preview';
+  previewLink.href = site.url;
+  previewLink.target = '_blank';
+  previewLink.rel = 'noopener noreferrer';
+  previewLink.setAttribute('aria-label', `Open ${site.title || site.name}`);
+
+  const previewImg = document.createElement('img');
+  previewImg.src = `assets/previews/${encodeURIComponent(site.name)}.webp`;
+  previewImg.alt = `${site.title || site.name} preview`;
+  previewImg.loading = 'lazy';
+  previewImg.decoding = 'async';
+  previewImg.width = 640;
+  previewImg.height = 360;
+  previewImg.addEventListener('error', () => {
+    previewLink.remove();
+  });
+  previewLink.appendChild(previewImg);
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+
   const top = document.createElement('div');
   top.className = 'card-top';
 
@@ -438,7 +460,8 @@ function buildProjectCard(site) {
 
   actions.append(openBtn, sourceLink);
 
-  card.append(top, desc, meta, actions);
+  body.append(top, desc, meta, actions);
+  card.append(previewLink, body);
   return card;
 }
 
