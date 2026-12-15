@@ -1,4 +1,8 @@
 {
+  "ascii-drift": {
+    "title": "ASCII Drift",
+    "topics": ["utility"]
+  },
   "bach-docs": {
     "title": "J.S. Bach Compendium",
     "topics": ["music", "history"]
