@@ -1,4 +1,8 @@
 {
+  "Aegis-Vault": {
+    "title": "Aegis Vault",
+    "topics": ["games"]
+  },
   "ascii-drift": {
     "title": "ASCII Drift",
     "topics": ["utility"]
