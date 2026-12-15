@@ -1,0 +1,23 @@
+{
+  "dual": [
+    "ascii-drift",
+    "bach-docs",
+    "bom-essays",
+    "culinary-tool",
+    "diff-checker",
+    "figures-of-speech",
+    "gazelem-press",
+    "learn-eme",
+    "mortgage-investment-analysis-tool",
+    "mr-gospel-study",
+    "runic-reflections",
+    "vocab-to-anki"
+  ],
+  "single": [
+    "bom-lifespan",
+    "homeschool-tool",
+    "kinderchess",
+    "nlp-easy-reader",
+    "snake"
+  ]
+}

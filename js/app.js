@@ -134,6 +134,7 @@ const state = {
   activeTopic: 'all',
   searchQuery: '',
   sortBy: 'updated',
+  dualPreviews: new Set(),
 };
 
 const elements = {
@@ -232,6 +233,27 @@ function resolveLanguageColor(language) {
   return LANGUAGE_COLORS[base] || 'var(--text-muted)';
 }
 
+function getCurrentTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function resolvePreviewSrc(siteName, theme = getCurrentTheme()) {
+  const encoded = encodeURIComponent(siteName);
+  if (state.dualPreviews.has(siteName)) {
+    return `assets/previews/${encoded}-${theme}.webp`;
+  }
+  return `assets/previews/${encoded}.webp`;
+}
+
+function syncCardPreviewsForTheme(theme = getCurrentTheme()) {
+  const imgs = document.querySelectorAll('.card-preview img[data-site-name]');
+  for (const img of imgs) {
+    const siteName = img.dataset.siteName;
+    if (!siteName || !state.dualPreviews.has(siteName)) continue;
+    img.src = resolvePreviewSrc(siteName, theme);
+  }
+}
+
 function initThemeToggle() {
   const btn = elements.themeToggle;
   if (!btn) return;
@@ -241,6 +263,7 @@ function initThemeToggle() {
     document.documentElement.dataset.theme = theme;
     btn.setAttribute('aria-pressed', String(isDark));
     btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    syncCardPreviewsForTheme(theme);
   };
 
   syncState(document.documentElement.dataset.theme || 'light');
@@ -357,7 +380,8 @@ function buildProjectCard(site) {
   previewLink.setAttribute('aria-label', `Open ${site.title || site.name}`);
 
   const previewImg = document.createElement('img');
-  previewImg.src = `assets/previews/${encodeURIComponent(site.name)}.webp`;
+  previewImg.dataset.siteName = site.name;
+  previewImg.src = resolvePreviewSrc(site.name, getCurrentTheme());
   previewImg.alt = `${site.title || site.name} preview`;
   previewImg.loading = 'lazy';
   previewImg.decoding = 'async';
@@ -563,9 +587,20 @@ function bindFilterControls() {
 
 async function loadSites() {
   try {
-    const response = await fetch('data/sites.json', { cache: 'no-cache' });
+    const [response, manifestRes] = await Promise.all([
+      fetch('data/sites.json', { cache: 'no-cache' }),
+      fetch('assets/previews/manifest.json', { cache: 'no-cache' }).catch(() => null),
+    ]);
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
+    }
+    if (manifestRes && manifestRes.ok) {
+      try {
+        const manifest = await manifestRes.json();
+        state.dualPreviews = new Set(Array.isArray(manifest?.dual) ? manifest.dual : []);
+      } catch {
+        state.dualPreviews = new Set();
+      }
     }
     const payload = await response.json();
     const sites = Array.isArray(payload) ? payload : payload.sites || [];
