@@ -64,8 +64,10 @@ DUAL_THEME_CONFIG: dict[str, dict[str, Any]] = {
         "wait_ms": 1200,
     },
     "gazelem-press": {
-        "toggle_btn": "#theme-toggle",
-        "attr": "data-theme",
+        "localStorage": {
+            "light": {"gazelem-theme": "light"},
+            "dark": {"gazelem-theme": "dark"},
+        },
         "wait_ms": 1200,
     },
     "learn-eme": {
@@ -182,6 +184,10 @@ def mean_pixel_diff(a: Image.Image, b: Image.Image) -> float:
     return sum(stat.mean) / len(stat.mean)
 
 
+def mean_luminance(img: Image.Image) -> float:
+    return float(ImageStat.Stat(img.convert("L")).mean[0])
+
+
 def main() -> int:
     import sys
 
@@ -216,6 +222,11 @@ def main() -> int:
                 diff = mean_pixel_diff(img_light, img_dark)
 
                 if diff >= 5.0:
+                    lum_l = mean_luminance(img_light)
+                    lum_d = mean_luminance(img_dark)
+                    if lum_l < lum_d:
+                        img_light, img_dark = img_dark, img_light
+                        print(f"  [SWAP]   {name}: light_lum={lum_l:.1f} < dark_lum={lum_d:.1f}; swapping light/dark")
                     sz_l = save_webp(img_light, PREVIEWS_DIR / f"{name}-light.webp")
                     sz_d = save_webp(img_dark, PREVIEWS_DIR / f"{name}-dark.webp")
                     stale_single = PREVIEWS_DIR / f"{name}.webp"
