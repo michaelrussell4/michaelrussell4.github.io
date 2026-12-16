@@ -19,6 +19,10 @@
     "title": "Book of Mormon Lifespan Explorer",
     "topics": ["religion", "history", "education"]
   },
+  "cadence-pad": {
+    "title": "Cadence",
+    "topics": ["publishing", "nlp", "utility"]
+  },
   "chess-lens": {
     "title": "ChessLens",
     "topics": ["education", "games"]
