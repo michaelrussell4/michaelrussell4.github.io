@@ -1,8 +1,47 @@
 {
-  "generated_at": "2026-12-16T17:15:46Z",
+  "generated_at": "2026-12-16T18:57:01Z",
   "owner": "michaelrussell4",
-  "count": 22,
+  "count": 23,
   "sites": [
+    {
+      "name": "resonance-ear",
+      "title": "Resonance — Ear Trainer",
+      "url": "https://michaelrussell4.github.io/resonance-ear/",
+      "description": "Free browser-based chord progression and interval ear trainer with live Web Audio synthesis, voice-led progressions, chord qualities, and functional scale degrees.",
+      "topics": [
+        "education",
+        "music",
+        "utility"
+      ],
+      "language": "TypeScript",
+      "languages": [
+        "TypeScript",
+        "CSS",
+        "HTML"
+      ],
+      "commits": 1,
+      "pushed_at": "2026-12-16T18:55:34Z",
+      "html_url": "https://github.com/michaelrussell4/resonance-ear"
+    },
+    {
+      "name": "runic-reflections",
+      "title": "Runic Reflections",
+      "url": "https://michaelrussell4.github.io/runic-reflections/",
+      "description": "Original poetry, short stories, and philosophical essays.",
+      "topics": [
+        "publishing"
+      ],
+      "language": "Python (Pelican)",
+      "languages": [
+        "HTML",
+        "Python",
+        "CSS",
+        "JavaScript"
+      ],
+      "commits": 349,
+      "pushed_at": "2026-12-16T18:06:31Z",
+      "html_url": "https://github.com/michaelrussell4/runic-reflections"
+    },
     {
       "name": "cadence-pad",
       "title": "Cadence",
@@ -20,8 +59,8 @@
         "Python",
         "HTML"
       ],
-      "commits": 2,
-      "pushed_at": "2026-12-16T17:15:32Z",
+      "commits": 4,
+      "pushed_at": "2026-12-16T17:48:31Z",
       "html_url": "https://github.com/michaelrussell4/cadence-pad"
     },
     {
@@ -41,28 +80,9 @@
         "Python",
         "HTML"
       ],
-      "commits": 2,
-      "pushed_at": "2026-12-16T17:15:28Z",
+      "commits": 3,
+      "pushed_at": "2026-12-16T17:22:55Z",
       "html_url": "https://github.com/michaelrussell4/chime-rhymes"
-    },
-    {
-      "name": "runic-reflections",
-      "title": "Runic Reflections",
-      "url": "https://michaelrussell4.github.io/runic-reflections/",
-      "description": "Original poetry, short stories, and philosophical essays.",
-      "topics": [
-        "publishing"
-      ],
-      "language": "Python (Pelican)",
-      "languages": [
-        "HTML",
-        "Python",
-        "CSS",
-        "JavaScript"
-      ],
-      "commits": 347,
-      "pushed_at": "2026-12-16T16:11:49Z",
-      "html_url": "https://github.com/michaelrussell4/runic-reflections"
     },
     {
       "name": "driftscape",
@@ -430,39 +450,25 @@
   "analytics": {
     "hygiene_note": "Excludes Rich Text Format archives and generated EPUB HTML blobs (> 2 MB/repo) so volume reflects authored source code.",
     "summary": {
-      "public_owned_repos": 32,
-      "total_commits_owned": 541,
-      "contributions_12m": 356,
+      "public_owned_repos": 33,
+      "total_commits_owned": 548,
+      "contributions_12m": 364,
       "active_days_12m": 78,
       "peak_day": {
         "date": "2026-12-14",
         "count": 35
       },
       "languages_count": 13,
-      "total_code_bytes": 6910184,
-      "live_sites_count": 22
+      "total_code_bytes": 7059305,
+      "live_sites_count": 23
     },
     "languages": [
       {
-        "name": "Python",
-        "color": "#3572A5",
-        "bytes": 2319042,
-        "repo_count": 24,
-        "share_pct": 33.6,
-        "repos": [
-          "gazelem-press",
-          "mr-gospel-study",
-          "beautiful-feet",
-          "vocab-to-anki",
-          "bach-docs"
-        ]
-      },
-      {
         "name": "CSS",
         "color": "#663399",
-        "bytes": 438259,
-        "repo_count": 24,
-        "share_pct": 6.3,
+        "bytes": 463042,
+        "repo_count": 25,
+        "share_pct": 6.6,
         "repos": [
           "mortgage-investment-analysis-tool",
           "homeschool-tool",
@@ -472,11 +478,25 @@
         ]
       },
       {
+        "name": "Python",
+        "color": "#3572A5",
+        "bytes": 2319042,
+        "repo_count": 24,
+        "share_pct": 32.9,
+        "repos": [
+          "gazelem-press",
+          "mr-gospel-study",
+          "beautiful-feet",
+          "vocab-to-anki",
+          "bach-docs"
+        ]
+      },
+      {
         "name": "HTML",
         "color": "#e34c26",
-        "bytes": 760629,
-        "repo_count": 22,
-        "share_pct": 11.0,
+        "bytes": 768537,
+        "repo_count": 23,
+        "share_pct": 10.9,
         "repos": [
           "mortgage-investment-analysis-tool",
           "gazelem-press",
@@ -488,9 +508,9 @@
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "bytes": 2342494,
-        "repo_count": 14,
-        "share_pct": 33.9,
+        "bytes": 2458924,
+        "repo_count": 15,
+        "share_pct": 34.8,
         "repos": [
           "learn-eme",
           "bach-docs",
@@ -504,7 +524,7 @@
         "color": "#f1e05a",
         "bytes": 812043,
         "repo_count": 12,
-        "share_pct": 11.8,
+        "share_pct": 11.5,
         "repos": [
           "homeschool-tool",
           "mortgage-investment-analysis-tool",
@@ -660,7 +680,7 @@
       {
         "month": "2026-12",
         "label": "Dec",
-        "count": 137
+        "count": 145
       }
     ],
     "calendar_weeks": [
@@ -2606,7 +2626,7 @@
         ],
         [
           "2026-12-16",
-          15,
+          23,
           3
         ]
       ]
