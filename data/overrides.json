@@ -27,6 +27,10 @@
     "title": "ChessLens",
     "topics": ["education", "games"]
   },
+  "chime-rhymes": {
+    "title": "Chime — Ad-Free Rhyme Finder",
+    "topics": ["publishing", "nlp", "utility"]
+  },
   "culinary-tool": {
     "title": "Hearth & Bench",
     "topics": ["utility"]

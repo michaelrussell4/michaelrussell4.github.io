@@ -1,8 +1,29 @@
 {
-  "generated_at": "2026-12-16T16:55:40Z",
+  "generated_at": "2026-12-16T17:08:10Z",
   "owner": "michaelrussell4",
-  "count": 21,
+  "count": 22,
   "sites": [
+    {
+      "name": "chime-rhymes",
+      "title": "Chime — Ad-Free Rhyme Finder",
+      "url": "https://michaelrussell4.github.io/chime-rhymes/",
+      "description": "Fast, zero-ad RhymeZone alternative with 45k offline phonetic rhymes grouped by syllable count, near rhymes, synonyms, definitions, descriptors, and homophones.",
+      "topics": [
+        "nlp",
+        "publishing",
+        "utility"
+      ],
+      "language": "TypeScript",
+      "languages": [
+        "TypeScript",
+        "CSS",
+        "Python",
+        "HTML"
+      ],
+      "commits": 1,
+      "pushed_at": "2026-12-16T17:07:12Z",
+      "html_url": "https://github.com/michaelrussell4/chime-rhymes"
+    },
     {
       "name": "cadence-pad",
       "title": "Cadence",
@@ -409,25 +430,25 @@
   "analytics": {
     "hygiene_note": "Excludes Rich Text Format archives and generated EPUB HTML blobs (> 2 MB/repo) so volume reflects authored source code.",
     "summary": {
-      "public_owned_repos": 31,
-      "total_commits_owned": 534,
-      "contributions_12m": 350,
+      "public_owned_repos": 32,
+      "total_commits_owned": 537,
+      "contributions_12m": 353,
       "active_days_12m": 78,
       "peak_day": {
         "date": "2026-12-14",
         "count": 35
       },
       "languages_count": 13,
-      "total_code_bytes": 6848042,
-      "live_sites_count": 21
+      "total_code_bytes": 6910184,
+      "live_sites_count": 22
     },
     "languages": [
       {
         "name": "Python",
         "color": "#3572A5",
-        "bytes": 2313945,
-        "repo_count": 23,
-        "share_pct": 33.8,
+        "bytes": 2319042,
+        "repo_count": 24,
+        "share_pct": 33.6,
         "repos": [
           "gazelem-press",
           "mr-gospel-study",
@@ -439,9 +460,9 @@
       {
         "name": "CSS",
         "color": "#663399",
-        "bytes": 426629,
-        "repo_count": 23,
-        "share_pct": 6.2,
+        "bytes": 438259,
+        "repo_count": 24,
+        "share_pct": 6.3,
         "repos": [
           "mortgage-investment-analysis-tool",
           "homeschool-tool",
@@ -453,9 +474,9 @@
       {
         "name": "HTML",
         "color": "#e34c26",
-        "bytes": 759341,
-        "repo_count": 21,
-        "share_pct": 11.1,
+        "bytes": 760629,
+        "repo_count": 22,
+        "share_pct": 11.0,
         "repos": [
           "mortgage-investment-analysis-tool",
           "gazelem-press",
@@ -467,9 +488,9 @@
       {
         "name": "TypeScript",
         "color": "#3178c6",
-        "bytes": 2298367,
-        "repo_count": 13,
-        "share_pct": 33.6,
+        "bytes": 2342494,
+        "repo_count": 14,
+        "share_pct": 33.9,
         "repos": [
           "learn-eme",
           "bach-docs",
@@ -483,7 +504,7 @@
         "color": "#f1e05a",
         "bytes": 812043,
         "repo_count": 12,
-        "share_pct": 11.9,
+        "share_pct": 11.8,
         "repos": [
           "homeschool-tool",
           "mortgage-investment-analysis-tool",
@@ -519,7 +540,7 @@
         "color": "#ff5a03",
         "bytes": 134352,
         "repo_count": 1,
-        "share_pct": 2.0,
+        "share_pct": 1.9,
         "repos": [
           "figures-of-speech"
         ]
@@ -639,7 +660,7 @@
       {
         "month": "2026-12",
         "label": "Dec",
-        "count": 131
+        "count": 134
       }
     ],
     "calendar_weeks": [
@@ -2585,7 +2606,7 @@
         ],
         [
           "2026-12-16",
-          9,
+          12,
           3
         ]
       ]
