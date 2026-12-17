@@ -48,8 +48,14 @@ function svgEl(tag, attrs = {}) {
 }
 
 function createTooltipController(tooltipEl) {
-  const show = (event, title, lines = []) => {
+  let currentOpts = { preferSide: 'right', centerY: false };
+
+  const show = (event, title, lines = [], options = {}) => {
     if (!tooltipEl) return;
+    currentOpts = {
+      preferSide: options.preferSide || 'right',
+      centerY: Boolean(options.centerY),
+    };
     tooltipEl.replaceChildren();
 
     const heading = document.createElement('div');
@@ -70,15 +76,24 @@ function createTooltipController(tooltipEl) {
 
   const move = (event) => {
     if (!tooltipEl || tooltipEl.hidden) return;
-    const pad = 14;
+    const pad = 16;
     const rect = tooltipEl.getBoundingClientRect();
-    let x = event.clientX + pad;
-    let y = event.clientY + pad;
-    if (x + rect.width > window.innerWidth - 10) {
+    let x;
+    if (currentOpts.preferSide === 'left') {
       x = event.clientX - rect.width - pad;
+      if (x < 8) {
+        x = event.clientX + pad;
+      }
+    } else {
+      x = event.clientX + pad;
+      if (x + rect.width > window.innerWidth - 10) {
+        x = event.clientX - rect.width - pad;
+      }
     }
+
+    let y = currentOpts.centerY ? event.clientY - rect.height / 2 : event.clientY + pad;
     if (y + rect.height > window.innerHeight - 10) {
-      y = event.clientY - rect.height - pad;
+      y = currentOpts.centerY ? window.innerHeight - rect.height - 10 : event.clientY - rect.height - pad;
     }
     tooltipEl.style.left = `${Math.max(8, x)}px`;
     tooltipEl.style.top = `${Math.max(8, y)}px`;
@@ -537,7 +552,18 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
           : node.kind === 'domain'
             ? `Domain Hub · ${node.degree} connected sites`
             : `Language · ${node.degree} connected sites`;
-      tooltip.show(event, node.label, [subtitle, 'Click to inspect · Drag to reposition']);
+      const preferSide =
+        node.kind === 'domain'
+          ? 'left'
+          : node.kind === 'language'
+            ? 'right'
+            : node.x < 480
+              ? 'left'
+              : 'right';
+      tooltip.show(event, node.label, [subtitle, 'Click to inspect · Drag to reposition'], {
+        preferSide,
+        centerY: true,
+      });
     });
 
     group.addEventListener('pointermove', (event) => tooltip.move(event));
