@@ -5,7 +5,7 @@
   },
   "ascii-drift": {
     "title": "ASCII Drift",
-    "topics": ["utility"]
+    "topics": ["ambient"]
   },
   "bach-docs": {
     "title": "J.S. Bach Compendium",
@@ -21,15 +21,15 @@
   },
   "cadence-pad": {
     "title": "Cadence",
-    "topics": ["publishing", "nlp", "utility"]
+    "topics": ["language", "publishing"]
   },
   "chess-lens": {
     "title": "ChessLens",
-    "topics": ["education", "games"]
+    "topics": ["games", "education"]
   },
   "chime-rhymes": {
     "title": "Chime — Rhyme Finder",
-    "topics": ["publishing", "nlp", "utility"]
+    "topics": ["language", "utility"]
   },
   "culinary-tool": {
     "title": "Hearth & Bench",
@@ -41,7 +41,7 @@
   },
   "driftscape": {
     "title": "Driftscape",
-    "topics": ["utility"]
+    "topics": ["ambient"]
   },
   "figures-of-speech": {
     "title": "Figures of Speech",
@@ -49,8 +49,7 @@
   },
   "gazelem-press": {
     "title": "Gazelem Press",
-    "topics": ["publishing", "religion"],
-    "extra_topics": ["religion"]
+    "topics": ["religion", "publishing"]
   },
   "homeschool-tool": {
     "title": "Homeschool Print Studio",
@@ -58,11 +57,15 @@
   },
   "kinderchess": {
     "title": "KinderChess",
-    "topics": ["education"]
+    "topics": ["games", "education"]
   },
   "learn-eme": {
     "title": "Early Modern English Folio",
-    "topics": ["education", "history"]
+    "topics": ["language", "history", "education"]
+  },
+  "light-reader": {
+    "title": "Light Reader",
+    "topics": ["religion", "utility"]
   },
   "mortgage-investment-analysis-tool": {
     "title": "Mortgage vs. VOO Analyzer",
@@ -75,15 +78,19 @@
   },
   "nlp-easy-reader": {
     "title": "WordLab K–9",
-    "topics": ["education", "nlp"]
+    "topics": ["language", "education"]
   },
   "resonance-ear": {
     "title": "Resonance — Ear Trainer",
-    "topics": ["music", "education", "utility"]
+    "topics": ["music", "education"]
+  },
+  "rounded": {
+    "title": "Rounded — Seven Arts",
+    "topics": ["education", "utility"]
   },
   "runic-reflections": {
     "title": "Runic Reflections",
-    "topics": ["publishing"],
+    "topics": ["publishing", "language"],
     "language": "Python (Pelican)"
   },
   "snake": {
@@ -92,6 +99,6 @@
   },
   "vocab-to-anki": {
     "title": "Vocab-to-Anki Studio",
-    "topics": ["education", "utility"]
+    "topics": ["language", "education"]
   }
 }

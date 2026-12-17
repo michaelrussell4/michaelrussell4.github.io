@@ -619,8 +619,9 @@ def build_site_record(
     if not description:
         description = _fetch_readme_description(username, name, token)
 
+    override_topics = _normalize_topics(override.get("topics") or [])
     gh_topics = _normalize_topics(repo.get("topics") or [])
-    base_topics = gh_topics if gh_topics else _normalize_topics(override.get("topics") or [])
+    base_topics = override_topics if override_topics else gh_topics
     topics = _normalize_topics([*base_topics, *(override.get("extra_topics") or [])])
     language = str(override.get("language") or "").strip() or repo.get("language")
 

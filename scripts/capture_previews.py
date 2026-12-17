@@ -92,6 +92,15 @@ DUAL_THEME_CONFIG: dict[str, dict[str, Any]] = {
         },
         "wait_ms": 1200,
     },
+    "light-reader": {
+        "localStorage": {
+            "light": {"light_reader_theme": "light"},
+            "dark": {"light_reader_theme": "dark"},
+        },
+        "toggle_btn": "#theme-toggle",
+        "attr": "data-theme",
+        "wait_ms": 1400,
+    },
     "mortgage-investment-analysis-tool": {
         "localStorage": {
             "light": {"theme_preference": "light"},
