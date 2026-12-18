@@ -39,6 +39,7 @@ ACRONYMS = {
 LOWERCASE_WORDS = {"a", "an", "and", "for", "in", "of", "on", "the", "to"}
 
 NON_CODE_LANGUAGES = {"Rich Text Format"}
+EXCLUDED_REPOS = {"orlando-universal-2027"}
 GENERATED_HTML_THRESHOLD = 2_000_000
 HYGIENE_NOTE = (
     "Excludes Rich Text Format archives and generated EPUB HTML blobs "
@@ -197,7 +198,7 @@ def filter_repo(repo: dict[str, Any], username: str = USERNAME) -> bool:
     if repo.get("archived") or repo.get("private"):
         return False
     name = (repo.get("name") or "").strip().lower()
-    if not name or name == f"{username}.github.io".lower():
+    if not name or name == f"{username}.github.io".lower() or name in EXCLUDED_REPOS:
         return False
     topics = [str(t).strip().lower() for t in (repo.get("topics") or [])]
     if "hide-from-hub" in topics:
