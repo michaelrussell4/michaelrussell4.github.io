@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import io
 import json
 from pathlib import Path
@@ -143,34 +144,149 @@ def load_sites(local_catalog: bool = False) -> list[dict[str, Any]]:
     return payload.get("sites", [])
 
 
-def load_manifest() -> dict[str, list[str]]:
+def load_manifest() -> dict[str, Any]:
     if MANIFEST_PATH.exists():
         try:
             data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+            raw_pushed = data.get("pushed_at", {})
+            pushed_at = (
+                {str(k): str(v) for k, v in raw_pushed.items() if k and v}
+                if isinstance(raw_pushed, dict)
+                else {}
+            )
             return {
                 "dual": list(data.get("dual", [])),
                 "single": list(data.get("single", [])),
+                "pushed_at": pushed_at,
             }
         except Exception:
             pass
-    return {"dual": [], "single": []}
+    return {"dual": [], "single": [], "pushed_at": {}}
 
 
-def find_missing_sites(sites: list[dict[str, Any]], manifest: dict[str, list[str]]) -> list[str]:
+def _parse_iso_utc(ts: str | None) -> datetime | None:
+    if not ts or not isinstance(ts, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(ts.strip().replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def find_stale_or_missing_sites(
+    sites: list[dict[str, Any]],
+    manifest: dict[str, Any],
+    *,
+    cooldown_seconds: int = 300,
+    now_utc: datetime | None = None,
+) -> tuple[list[str], dict[str, str]]:
+    """Return site slugs that are missing previews or pushed after their last capture."""
     dual = set(manifest.get("dual", []))
     single = set(manifest.get("single", []))
-    missing: list[str] = []
+    recorded_pushed: dict[str, str] = manifest.get("pushed_at", {})
+    now = now_utc or datetime.now(timezone.utc)
+
+    needed: list[str] = []
+    reasons: dict[str, str] = {}
+
     for site in sites:
         name = site["name"]
         if name in dual:
-            ok = (PREVIEWS_DIR / f"{name}-light.webp").exists() and (PREVIEWS_DIR / f"{name}-dark.webp").exists()
+            has_files = (PREVIEWS_DIR / f"{name}-light.webp").exists() and (
+                PREVIEWS_DIR / f"{name}-dark.webp"
+            ).exists()
         elif name in single:
-            ok = (PREVIEWS_DIR / f"{name}.webp").exists()
+            has_files = (PREVIEWS_DIR / f"{name}.webp").exists()
         else:
-            ok = False
-        if not ok:
-            missing.append(name)
-    return missing
+            has_files = False
+
+        if not has_files:
+            needed.append(name)
+            reasons[name] = "missing preview"
+            continue
+
+        site_pushed_raw = site.get("pushed_at")
+        site_pushed = _parse_iso_utc(site_pushed_raw)
+        if site_pushed is None:
+            continue
+
+        prev_pushed_raw = recorded_pushed.get(name)
+        prev_pushed = _parse_iso_utc(prev_pushed_raw)
+        if prev_pushed is not None and site_pushed <= prev_pushed:
+            continue
+
+        age_seconds = (now - site_pushed).total_seconds()
+        if cooldown_seconds > 0 and age_seconds < cooldown_seconds:
+            continue
+
+        needed.append(name)
+        if prev_pushed_raw:
+            reasons[name] = f"updated ({prev_pushed_raw} -> {site_pushed_raw})"
+        else:
+            reasons[name] = f"no baseline timestamp ({site_pushed_raw})"
+
+    return needed, reasons
+
+
+def remove_site_previews(name: str, *, keep: set[str] | None = None) -> list[str]:
+    """Delete preview .webp files for a site except any filenames listed in keep."""
+    keep_set = keep or set()
+    removed: list[str] = []
+    for filename in (f"{name}.webp", f"{name}-light.webp", f"{name}-dark.webp"):
+        if filename in keep_set:
+            continue
+        path = PREVIEWS_DIR / filename
+        if path.exists():
+            path.unlink()
+            removed.append(filename)
+    return removed
+
+
+def prune_orphans(
+    live_names: set[str],
+    manifest: dict[str, Any],
+) -> tuple[dict[str, Any], list[str]]:
+    """Remove manifest entries and .webp files for sites no longer in the live catalog."""
+    dual_set = {n for n in manifest.get("dual", []) if n in live_names}
+    single_set = {n for n in manifest.get("single", []) if n in live_names}
+    pushed_at = {
+        k: v
+        for k, v in (manifest.get("pushed_at") or {}).items()
+        if k in live_names
+    }
+
+    expected_files: set[str] = set()
+    for name in dual_set:
+        expected_files.add(f"{name}-light.webp")
+        expected_files.add(f"{name}-dark.webp")
+    for name in single_set:
+        expected_files.add(f"{name}.webp")
+
+    removed_files: list[str] = []
+    if PREVIEWS_DIR.exists():
+        for webp_path in sorted(PREVIEWS_DIR.glob("*.webp")):
+            if webp_path.name not in expected_files:
+                webp_path.unlink()
+                removed_files.append(webp_path.name)
+
+    cleaned = {
+        "dual": sorted(dual_set),
+        "single": sorted(single_set),
+        "pushed_at": dict(sorted(pushed_at.items())),
+    }
+    return cleaned, removed_files
+
+
+def write_manifest(dual_set: set[str], single_set: set[str], pushed_at: dict[str, str]) -> None:
+    manifest_out = {
+        "dual": sorted(dual_set),
+        "single": sorted(single_set),
+        "pushed_at": dict(sorted(pushed_at.items())),
+    }
+    MANIFEST_PATH.write_text(json.dumps(manifest_out, indent=2) + "\n", encoding="utf-8")
 
 
 def launch_browser(p):
@@ -264,42 +380,67 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Capture Light/Dark WebP preview thumbnails.")
     parser.add_argument("targets", nargs="*", help="Optional specific site slugs to capture")
     parser.add_argument("--local-catalog", action="store_true", help="Read data/sites.json from local disk first")
-    parser.add_argument("--missing-only", action="store_true", help="Capture only sites missing previews and prune stale entries")
-    parser.add_argument("--check-missing", action="store_true", help="Print missing site previews without launching a browser")
+    parser.add_argument("--missing-only", action="store_true", help="Capture only missing or newly pushed sites and prune stale entries")
+    parser.add_argument("--check-missing", action="store_true", help="Print missing or newly pushed site previews without launching a browser")
+    parser.add_argument("--prune-orphans", action="store_true", help="Remove manifest entries and .webp files for sites no longer in the live catalog")
+    parser.add_argument(
+        "--cooldown-minutes",
+        type=int,
+        default=5,
+        help="Wait this many minutes after pushed_at before auto-recapturing (default: 5)",
+    )
     args = parser.parse_args()
 
     sites = load_sites(local_catalog=args.local_catalog)
     live_names = {s["name"] for s in sites}
     manifest = load_manifest()
+    cooldown_seconds = max(0, args.cooldown_minutes) * 60
+
+    if args.prune_orphans:
+        cleaned, removed_files = prune_orphans(live_names, manifest)
+        if cleaned != manifest:
+            MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
+            MANIFEST_PATH.write_text(json.dumps(cleaned, indent=2) + "\n", encoding="utf-8")
+        if removed_files or cleaned != manifest:
+            print(f"Pruned orphaned previews: {len(removed_files)} file(s) removed.")
+        return 0
 
     if args.check_missing:
-        missing = find_missing_sites(sites, manifest)
-        print(f"MISSING_COUNT={len(missing)}")
-        if missing:
-            print("MISSING_SITES=" + " ".join(missing))
+        needed, reasons = find_stale_or_missing_sites(
+            sites, manifest, cooldown_seconds=cooldown_seconds
+        )
+        print(f"MISSING_COUNT={len(needed)}")
+        if needed:
+            print("MISSING_SITES=" + " ".join(needed))
+            for name in needed:
+                print(f"  - {name}: {reasons[name]}")
         return 0
 
     PREVIEWS_DIR.mkdir(parents=True, exist_ok=True)
     only_names = set(args.targets)
 
+    # Always preserve existing state for live sites so per-site errors don't drop entries.
+    dual_set = {n for n in manifest.get("dual", []) if n in live_names}
+    single_set = {n for n in manifest.get("single", []) if n in live_names}
+    pushed_at_map = {
+        k: v
+        for k, v in (manifest.get("pushed_at") or {}).items()
+        if k in live_names
+    }
+
     if args.missing_only:
-        missing = find_missing_sites(sites, manifest)
-        only_names = set(missing)
-        # Prune stale manifest entries not present in live catalog
-        dual_set = {n for n in manifest["dual"] if n in live_names}
-        single_set = {n for n in manifest["single"] if n in live_names}
+        needed, _ = find_stale_or_missing_sites(
+            sites, manifest, cooldown_seconds=cooldown_seconds
+        )
+        only_names = set(needed)
         if not only_names:
-            clean_manifest = {"dual": sorted(dual_set), "single": sorted(single_set)}
-            if clean_manifest != manifest:
-                MANIFEST_PATH.write_text(json.dumps(clean_manifest, indent=2) + "\n", encoding="utf-8")
-            print("No missing previews found. Nothing to capture.")
+            cleaned, removed_files = prune_orphans(live_names, manifest)
+            if cleaned != manifest:
+                MANIFEST_PATH.write_text(json.dumps(cleaned, indent=2) + "\n", encoding="utf-8")
+            if removed_files:
+                print(f"Pruned {len(removed_files)} orphaned preview file(s).")
+            print("No missing or stale previews found. Nothing to capture.")
             return 0
-    elif only_names:
-        dual_set = set(manifest.get("dual", []))
-        single_set = set(manifest.get("single", []))
-    else:
-        dual_set = set()
-        single_set = set()
 
     target_sites = [s for s in sites if not only_names or s["name"] in only_names]
     if not target_sites:
@@ -307,6 +448,8 @@ def main() -> int:
         return 0
 
     from playwright.sync_api import sync_playwright
+
+    failed_sites: list[str] = []
 
     with sync_playwright() as p:
         browser = launch_browser(p)
@@ -317,46 +460,60 @@ def main() -> int:
             url = site["url"]
             cfg = DUAL_THEME_CONFIG.get(name, {"wait_ms": 1300})
 
-            img_light = capture_mode(browser, url, cfg, "light")
-            img_dark = capture_mode(browser, url, cfg, "dark")
-            diff = mean_pixel_diff(img_light, img_dark)
+            try:
+                img_light = capture_mode(browser, url, cfg, "light")
+                img_dark = capture_mode(browser, url, cfg, "dark")
+                diff = mean_pixel_diff(img_light, img_dark)
 
-            # For unconfigured new sites, probe common JS theme toggle if color_scheme alone had no effect
-            if name not in DUAL_THEME_CONFIG and diff < 5.0:
-                img_toggled = capture_mode(browser, url, cfg, "dark", force_toggle_click=True)
-                diff_toggled = mean_pixel_diff(img_light, img_toggled)
-                if diff_toggled >= 5.0:
-                    img_dark = img_toggled
-                    diff = diff_toggled
+                # For unconfigured new sites, probe common JS theme toggle if color_scheme alone had no effect
+                if name not in DUAL_THEME_CONFIG and diff < 5.0:
+                    img_toggled = capture_mode(browser, url, cfg, "dark", force_toggle_click=True)
+                    diff_toggled = mean_pixel_diff(img_light, img_toggled)
+                    if diff_toggled >= 5.0:
+                        img_dark = img_toggled
+                        diff = diff_toggled
 
-            if diff >= 5.0:
-                lum_l = mean_luminance(img_light)
-                lum_d = mean_luminance(img_dark)
-                if lum_l < lum_d:
-                    img_light, img_dark = img_dark, img_light
-                    print(f"  [SWAP]   {name}: light_lum={lum_l:.1f} < dark_lum={lum_d:.1f}; swapping light/dark")
-                sz_l = save_webp(img_light, PREVIEWS_DIR / f"{name}-light.webp")
-                sz_d = save_webp(img_dark, PREVIEWS_DIR / f"{name}-dark.webp")
-                stale_single = PREVIEWS_DIR / f"{name}.webp"
-                if stale_single.exists():
-                    stale_single.unlink()
-                dual_set.add(name)
-                single_set.discard(name)
-                print(f"  [DUAL]   {name}: diff={diff:.1f}, light={sz_l//1024}KB, dark={sz_d//1024}KB")
-            else:
-                sz = save_webp(img_dark, PREVIEWS_DIR / f"{name}.webp")
-                single_set.add(name)
-                dual_set.discard(name)
-                print(f"  [SINGLE] {name}: diff={diff:.1f} (<5), saved single={sz//1024}KB")
+                if diff >= 5.0:
+                    lum_l = mean_luminance(img_light)
+                    lum_d = mean_luminance(img_dark)
+                    if lum_l < lum_d:
+                        img_light, img_dark = img_dark, img_light
+                        print(f"  [SWAP]   {name}: light_lum={lum_l:.1f} < dark_lum={lum_d:.1f}; swapping light/dark")
+                    sz_l = save_webp(img_light, PREVIEWS_DIR / f"{name}-light.webp")
+                    sz_d = save_webp(img_dark, PREVIEWS_DIR / f"{name}-dark.webp")
+                    remove_site_previews(name, keep={f"{name}-light.webp", f"{name}-dark.webp"})
+                    dual_set.add(name)
+                    single_set.discard(name)
+                    print(f"  [DUAL]   {name}: diff={diff:.1f}, light={sz_l//1024}KB, dark={sz_d//1024}KB")
+                else:
+                    sz = save_webp(img_dark, PREVIEWS_DIR / f"{name}.webp")
+                    remove_site_previews(name, keep={f"{name}.webp"})
+                    single_set.add(name)
+                    dual_set.discard(name)
+                    print(f"  [SINGLE] {name}: diff={diff:.1f} (<5), saved single={sz//1024}KB")
+
+                if site.get("pushed_at"):
+                    pushed_at_map[name] = str(site["pushed_at"])
+            except Exception as exc:
+                failed_sites.append(name)
+                print(f"  [ERROR]  {name}: failed to capture ({exc}); keeping previous preview if any")
 
         browser.close()
 
-    manifest_out = {
-        "dual": sorted(dual_set),
-        "single": sorted(single_set),
-    }
-    MANIFEST_PATH.write_text(json.dumps(manifest_out, indent=2) + "\n", encoding="utf-8")
-    print(f"\nDone! Dual={len(dual_set)}, Single={len(single_set)} -> {MANIFEST_PATH}")
+    cleaned_manifest, removed_files = prune_orphans(
+        live_names,
+        {"dual": sorted(dual_set), "single": sorted(single_set), "pushed_at": pushed_at_map},
+    )
+    write_manifest(
+        set(cleaned_manifest["dual"]),
+        set(cleaned_manifest["single"]),
+        cleaned_manifest["pushed_at"],
+    )
+    if removed_files:
+        print(f"Pruned {len(removed_files)} orphaned preview file(s): {', '.join(removed_files)}")
+    if failed_sites:
+        print(f"Warning: {len(failed_sites)} site(s) failed and will retry next run: {', '.join(failed_sites)}")
+    print(f"\nDone! Dual={len(cleaned_manifest['dual'])}, Single={len(cleaned_manifest['single'])} -> {MANIFEST_PATH}")
     return 0
 
 

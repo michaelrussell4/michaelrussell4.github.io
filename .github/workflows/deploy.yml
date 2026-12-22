@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       refresh_previews:
-        description: 'Preview thumbnail capture mode'
+        description: 'Preview thumbnail capture mode (missing = missing or newly pushed)'
         type: choice
         default: 'missing'
         options:
@@ -52,6 +52,7 @@ jobs:
         id: check_previews
         shell: bash
         run: |
+          python scripts/capture_previews.py --local-catalog --prune-orphans
           MODE="${{ github.event.inputs.refresh_previews || 'missing' }}"
           TARGETS="${{ github.event.inputs.preview_targets || '' }}"
 
@@ -94,8 +95,7 @@ jobs:
         if: steps.check_previews.outputs.needs_capture == 'true'
         run: python scripts/capture_previews.py --local-catalog ${{ steps.check_previews.outputs.capture_args }}
 
-      - name: Commit newly captured preview thumbnails
-        if: steps.check_previews.outputs.needs_capture == 'true'
+      - name: Commit updated preview thumbnails
         shell: bash
         run: |
           if [ -n "$(git status --porcelain assets/previews)" ]; then
