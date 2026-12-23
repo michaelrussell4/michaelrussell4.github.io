@@ -74,6 +74,7 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   color-scheme: light;
 }
 
@@ -205,6 +206,7 @@ select {
 }
 
 .site-nav a {
+  position: relative;
   color: var(--text-secondary);
   font-size: 0.925rem;
   font-weight: 500;
@@ -1812,7 +1814,13 @@ html[data-theme="dark"] .matrix-lvl-4 {
 /* Header actions & active nav state */
 .site-nav a[aria-current="page"] {
   color: var(--accent);
-  font-weight: 600;
+}
+
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.35rem;
+  border-block-end: 2px solid var(--accent);
 }
 
 .header-actions {
