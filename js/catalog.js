@@ -38,12 +38,12 @@ export const PROJECT_COLLECTION_MAP = {
 };
 
 export const FEATURED_ORDER = [
-  'bach-docs',
   'chess-lens',
-  'learn-eme',
-  'bom-essays',
-  'cadence-pad',
-  'resonance-ear',
+  'pdf-studio',
+  'file-alchemy',
+  'pixel-studio',
+  'bach-docs',
+  'runic-reflections',
 ];
 
 export const LANGUAGE_COLORS = {

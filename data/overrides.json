@@ -18,8 +18,7 @@
   "bom-essays": {
     "title": "Book of Mormon Essays",
     "topics": ["religion", "history", "publishing"],
-    "collection": "scripture-history",
-    "featured": true
+    "collection": "scripture-history"
   },
   "bom-lifespan": {
     "title": "Book of Mormon Lifespan Explorer",
@@ -34,8 +33,7 @@
   "cadence-pad": {
     "title": "Cadence",
     "topics": ["language", "publishing"],
-    "collection": "language-writing",
-    "featured": true
+    "collection": "language-writing"
   },
   "chess-lens": {
     "title": "ChessLens",
@@ -81,7 +79,8 @@
   "file-alchemy": {
     "title": "File Alchemy",
     "topics": ["utility", "converter", "epub", "privacy"],
-    "collection": "utilities"
+    "collection": "utilities",
+    "featured": true
   },
   "gazelem-press": {
     "title": "Gazelem Press",
@@ -101,8 +100,7 @@
   "learn-eme": {
     "title": "Early Modern English Folio",
     "topics": ["language", "history", "education"],
-    "collection": "language-writing",
-    "featured": true
+    "collection": "language-writing"
   },
   "ledger-lens": {
     "title": "LedgerLens",
@@ -133,12 +131,14 @@
   "pdf-studio": {
     "title": "PDF Studio",
     "topics": ["pdf", "utility", "privacy"],
-    "collection": "utilities"
+    "collection": "utilities",
+    "featured": true
   },
   "pixel-studio": {
     "title": "Pixel Studio",
     "topics": ["utility", "images", "privacy"],
-    "collection": "utilities"
+    "collection": "utilities",
+    "featured": true
   },
   "prima-vista": {
     "title": "Prima Vista",
@@ -148,8 +148,7 @@
   "resonance-ear": {
     "title": "Resonance — Ear Trainer",
     "topics": ["music", "education"],
-    "collection": "education-music",
-    "featured": true
+    "collection": "education-music"
   },
   "rounded": {
     "title": "Rounded — Seven Arts",
@@ -160,7 +159,8 @@
     "title": "Runic Reflections",
     "topics": ["publishing", "language"],
     "language": "Python (Pelican)",
-    "collection": "language-writing"
+    "collection": "language-writing",
+    "featured": true
   },
   "shop-bench": {
     "title": "ShopBench",
