@@ -48,6 +48,11 @@
     "topics": ["language", "utility"],
     "collection": "language-writing"
   },
+  "clip-forge": {
+    "title": "ClipForge",
+    "topics": ["video", "media", "utility"],
+    "collection": "utilities"
+  },
   "culinary-tool": {
     "title": "Hearth & Bench",
     "topics": ["utility"],
@@ -63,10 +68,20 @@
     "topics": ["ambient"],
     "collection": "games-ambient"
   },
+  "epoch-atlas": {
+    "title": "EpochAtlas",
+    "topics": ["history", "education", "utility"],
+    "collection": "education-music"
+  },
   "figures-of-speech": {
     "title": "Figures of Speech",
     "topics": ["history", "publishing"],
     "collection": "scripture-history"
+  },
+  "file-alchemy": {
+    "title": "File Alchemy",
+    "topics": ["utility", "converter", "epub", "privacy"],
+    "collection": "utilities"
   },
   "gazelem-press": {
     "title": "Gazelem Press",
@@ -89,6 +104,11 @@
     "collection": "language-writing",
     "featured": true
   },
+  "ledger-lens": {
+    "title": "LedgerLens",
+    "topics": ["finance", "utility", "privacy"],
+    "collection": "utilities"
+  },
   "light-reader": {
     "title": "Light Reader",
     "topics": ["religion", "utility"],
@@ -110,6 +130,21 @@
     "topics": ["language", "education"],
     "collection": "education-music"
   },
+  "pdf-studio": {
+    "title": "PDF Studio",
+    "topics": ["pdf", "utility", "privacy"],
+    "collection": "utilities"
+  },
+  "pixel-studio": {
+    "title": "Pixel Studio",
+    "topics": ["utility", "images", "privacy"],
+    "collection": "utilities"
+  },
+  "prima-vista": {
+    "title": "Prima Vista",
+    "topics": ["music", "education", "utility"],
+    "collection": "education-music"
+  },
   "resonance-ear": {
     "title": "Resonance — Ear Trainer",
     "topics": ["music", "education"],
@@ -127,10 +162,25 @@
     "language": "Python (Pelican)",
     "collection": "language-writing"
   },
+  "shop-bench": {
+    "title": "ShopBench",
+    "topics": ["utility", "woodworking", "diy"],
+    "collection": "utilities"
+  },
   "snake": {
     "title": "Snake Arcade Ultra",
     "topics": ["games"],
     "collection": "games-ambient"
+  },
+  "stewardship-lab": {
+    "title": "Stewardship Lab",
+    "topics": ["finance", "utility", "calculator"],
+    "collection": "utilities"
+  },
+  "tempo-deck": {
+    "title": "TempoDeck",
+    "topics": ["music", "audio", "utility"],
+    "collection": "education-music"
   },
   "vocab-to-anki": {
     "title": "Vocab-to-Anki Studio",
