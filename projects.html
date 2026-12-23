@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Directory — Mike Russell</title>
+  <meta name="description" content="Complete searchable directory of Mike Russell's live, zero-bloat GitHub Pages static web apps across education, writing, scripture, history, music, games, and utilities.">
+  <meta property="og:title" content="Project Directory — Mike Russell">
+  <meta property="og:description" content="Browse and filter every live static web tool built by Mike Russell by collection, language, topic, or keyword.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelrussell4.github.io/projects.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Mike Russell Home">
+        <span class="brand-mark" aria-hidden="true">MR</span>
+        <span class="brand-name">Mike Russell</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Portfolio</a>
+        <a href="projects.html" aria-current="page">All Projects</a>
+        <a href="index.html#analytics">Analytics</a>
+        <a href="index.html#experience">Experience</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="mobile-nav-link" href="index.html">&larr; Portfolio</a>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="directory-hero">
+      <div class="container directory-hero-inner">
+        <div>
+          <a class="directory-back-link" href="index.html">&larr; Back to Portfolio</a>
+          <h1>Project Directory</h1>
+          <p class="section-sub">
+            Every live, ad-free static web tool synced automatically from GitHub Pages.
+          </p>
+        </div>
+        <span id="sync-meta" class="sync-badge">Loading catalog…</span>
+      </div>
+    </section>
+
+    <section class="section directory-section">
+      <div class="container">
+        <div class="mobile-controls" aria-label="Search and filter projects">
+          <div class="mobile-search-row">
+            <div class="search-wrap mobile-search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                type="search"
+                id="mobile-search"
+                class="search-input"
+                placeholder="Search projects, topics, languages…"
+                aria-label="Search projects"
+                autocomplete="off"
+              >
+              <button
+                type="button"
+                id="mobile-search-clear"
+                class="search-clear"
+                aria-label="Clear search"
+                hidden
+              >&times;</button>
+            </div>
+            <button
+              type="button"
+              id="mobile-filters-toggle"
+              class="btn btn-secondary mobile-filters-btn"
+              aria-expanded="false"
+              aria-controls="directory-sidebar"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="4" y1="21" y2="14"></line>
+                <line x1="4" x2="4" y1="10" y2="3"></line>
+                <line x1="12" x2="12" y1="21" y2="12"></line>
+                <line x1="12" x2="12" y1="8" y2="3"></line>
+                <line x1="20" x2="20" y1="21" y2="16"></line>
+                <line x1="20" x2="20" y1="12" y2="3"></line>
+                <line x1="2" x2="6" y1="14" y2="14"></line>
+                <line x1="10" x2="14" y1="8" y2="8"></line>
+                <line x1="18" x2="22" y1="16" y2="16"></line>
+              </svg>
+              <span>Filters</span>
+              <span id="mobile-filter-count" class="filter-count-badge" hidden>0</span>
+            </button>
+          </div>
+
+          <div
+            id="mobile-collection-strip"
+            class="mobile-collection-strip"
+            role="group"
+            aria-label="Filter by collection"
+          ></div>
+        </div>
+
+        <div class="directory-shell">
+          <aside id="directory-sidebar" class="directory-sidebar" aria-label="Directory filters">
+            <div class="sidebar-group sidebar-desktop-only">
+              <label class="sidebar-label" for="dir-search">Search</label>
+              <div class="search-wrap sidebar-search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  type="search"
+                  id="dir-search"
+                  class="search-input"
+                  placeholder="Find a tool…"
+                  aria-label="Search projects"
+                  autocomplete="off"
+                >
+                <kbd class="search-kbd" aria-hidden="true">/</kbd>
+                <button
+                  type="button"
+                  id="dir-search-clear"
+                  class="search-clear"
+                  aria-label="Clear search"
+                  hidden
+                >&times;</button>
+              </div>
+            </div>
+
+            <div class="sidebar-group sidebar-desktop-only">
+              <span class="sidebar-label">Collections</span>
+              <div id="sidebar-collections" class="sidebar-nav-list" role="group" aria-label="Filter by collection"></div>
+            </div>
+
+            <div class="sidebar-select-grid">
+              <div class="sidebar-group">
+                <label class="sidebar-label" for="dir-lang">Language</label>
+                <select id="dir-lang" aria-label="Filter by language">
+                  <option value="all">All Languages</option>
+                </select>
+              </div>
+
+              <div class="sidebar-group">
+                <label class="sidebar-label" for="dir-sort">Sort By</label>
+                <select id="dir-sort" aria-label="Sort projects">
+                  <option value="updated">Recently Updated</option>
+                  <option value="title">Title (A–Z)</option>
+                  <option value="commits">Most Commits</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" id="dir-reset-sidebar" class="btn btn-secondary sidebar-reset-btn" hidden>
+              Reset all filters
+            </button>
+          </aside>
+
+          <div class="directory-main">
+            <div class="directory-toolbar">
+              <p id="results-status" class="results-status" aria-live="polite"></p>
+              <div id="view-switcher" class="segmented-control" role="group" aria-label="Display layout">
+                <button type="button" class="seg-btn" data-view="compact" aria-pressed="true">Compact</button>
+                <button type="button" class="seg-btn" data-view="gallery" aria-pressed="false">Gallery</button>
+                <button type="button" class="seg-btn" data-view="list" aria-pressed="false">List</button>
+              </div>
+            </div>
+
+            <div id="active-filters" class="active-filter-chips" hidden></div>
+
+            <div id="directory-results"></div>
+
+            <div id="empty-state" class="status-card" hidden>
+              <p>No projects match the current filters.</p>
+              <button type="button" id="reset-filters" class="btn btn-secondary">Reset filters</button>
+            </div>
+
+            <div id="error-state" class="status-card" hidden>
+              <p>Unable to load <code>data/sites.json</code>. Please verify the site data file is available or view repositories directly on <a href="https://github.com/michaelrussell4?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Mike Russell · Zero trackers · Zero ads · Vanilla HTML, CSS &amp; JS</p>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="https://github.com/michaelrussell4" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/michaelrussell42" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:michael.russell.ut@gmail.com">Email</a>
+        <a href="https://github.com/michaelrussell4/michaelrussell4.github.io" target="_blank" rel="noopener noreferrer">Hub Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/projects.js"></script>
+</body>
+</html>

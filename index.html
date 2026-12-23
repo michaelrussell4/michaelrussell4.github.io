@@ -34,29 +34,33 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
+        <a href="#projects">Featured</a>
+        <a href="projects.html">All Projects</a>
         <a href="#analytics">Analytics</a>
         <a href="#experience">Experience</a>
         <a href="#credentials">Skills &amp; Education</a>
       </nav>
 
-      <button
-        type="button"
-        id="theme-toggle"
-        class="theme-toggle"
-        aria-label="Toggle dark mode"
-        aria-pressed="false"
-        title="Toggle light/dark theme"
-      >
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span class="theme-label">Theme</span>
-      </button>
+      <div class="header-actions">
+        <a class="mobile-nav-link" href="projects.html">All Projects</a>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label">Theme</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -161,58 +165,28 @@
               </svg>
             </span>
             <div>
-              <h2>Live Projects &amp; Utilities</h2>
+              <h2>Featured Projects</h2>
               <p class="section-sub">
-                Auto-indexed static web apps hosted on GitHub Pages — ad-free, local-first, and built for everyday utility.
+                Curated highlights from my GitHub Pages hub — ad-free, local-first web tools built for everyday utility.
               </p>
             </div>
           </div>
           <div class="projects-meta-controls">
             <span id="sync-meta" class="sync-badge">Loading catalog…</span>
-            <label class="sort-control" for="project-sort">
-              <span class="sr-only">Sort projects</span>
-              <select id="project-sort" aria-label="Sort projects">
-                <option value="updated">Recently Updated</option>
-                <option value="title">Title (A–Z)</option>
-              </select>
-            </label>
+            <a class="btn btn-secondary btn-sm-nav" href="projects.html">All Projects &rarr;</a>
           </div>
         </div>
 
-        <div class="filter-toolbar">
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              type="search"
-              id="project-search"
-              class="search-input"
-              placeholder="Search projects, topics, or languages…"
-              aria-label="Search projects"
-              autocomplete="off"
-            >
-            <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            <button
-              type="button"
-              id="search-clear"
-              class="search-clear"
-              aria-label="Clear search"
-              hidden
-            >&times;</button>
+        <div id="projects-grid" class="featured-grid"></div>
+
+        <div id="directory-cta" class="directory-cta">
+          <div class="directory-cta-copy">
+            <h3><span id="remaining-count">More</span> live static tools in the full directory</h3>
+            <p>
+              Filter every project by collection, language, or keyword across Education &amp; Music, Scripture &amp; History, Language &amp; Writing, Games &amp; Ambient, and Everyday Utilities.
+            </p>
           </div>
-
-          <div id="topic-filters" class="topic-filters" role="group" aria-label="Filter projects by topic"></div>
-        </div>
-
-        <p id="results-status" class="results-status" aria-live="polite"></p>
-
-        <div id="projects-grid" class="projects-grid"></div>
-
-        <div id="empty-state" class="status-card" hidden>
-          <p>No projects match the current search or topic filter.</p>
-          <button type="button" id="reset-filters" class="btn btn-secondary">Reset filters</button>
+          <a id="browse-all-btn" class="btn btn-primary" href="projects.html">Browse All Projects &rarr;</a>
         </div>
 
         <div id="error-state" class="status-card" hidden>
@@ -577,6 +551,7 @@
     <div class="container footer-inner">
       <p>&copy; 2026 Mike Russell · Zero trackers · Zero ads · Vanilla HTML, CSS &amp; JS</p>
       <div class="footer-links">
+        <a href="projects.html">Project Directory</a>
         <a href="https://github.com/michaelrussell4" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://linkedin.com/in/michaelrussell42" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:michael.russell.ut@gmail.com">Email</a>

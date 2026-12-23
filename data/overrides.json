@@ -1,104 +1,140 @@
 {
   "Aegis-Vault": {
     "title": "Aegis Vault",
-    "topics": ["games"]
+    "topics": ["games"],
+    "collection": "games-ambient"
   },
   "ascii-drift": {
     "title": "ASCII Drift",
-    "topics": ["ambient"]
+    "topics": ["ambient"],
+    "collection": "games-ambient"
   },
   "bach-docs": {
     "title": "J.S. Bach Compendium",
-    "topics": ["music", "history"]
+    "topics": ["music", "history"],
+    "collection": "education-music",
+    "featured": true
   },
   "bom-essays": {
     "title": "Book of Mormon Essays",
-    "topics": ["religion", "history", "publishing"]
+    "topics": ["religion", "history", "publishing"],
+    "collection": "scripture-history",
+    "featured": true
   },
   "bom-lifespan": {
     "title": "Book of Mormon Lifespan Explorer",
-    "topics": ["religion", "history", "education"]
+    "topics": ["religion", "history", "education"],
+    "collection": "scripture-history"
+  },
+  "bom-stylometry": {
+    "title": "Book of Mormon Stylometry",
+    "topics": ["religion", "history", "nlp"],
+    "collection": "scripture-history"
   },
   "cadence-pad": {
     "title": "Cadence",
-    "topics": ["language", "publishing"]
+    "topics": ["language", "publishing"],
+    "collection": "language-writing",
+    "featured": true
   },
   "chess-lens": {
     "title": "ChessLens",
-    "topics": ["games", "education"]
+    "topics": ["games", "education"],
+    "collection": "games-ambient",
+    "featured": true
   },
   "chime-rhymes": {
     "title": "Chime — Rhyme Finder",
-    "topics": ["language", "utility"]
+    "topics": ["language", "utility"],
+    "collection": "language-writing"
   },
   "culinary-tool": {
     "title": "Hearth & Bench",
-    "topics": ["utility"]
+    "topics": ["utility"],
+    "collection": "utilities"
   },
   "diff-checker": {
     "title": "Diff Checker",
-    "topics": ["utility"]
+    "topics": ["utility"],
+    "collection": "utilities"
   },
   "driftscape": {
     "title": "Driftscape",
-    "topics": ["ambient"]
+    "topics": ["ambient"],
+    "collection": "games-ambient"
   },
   "figures-of-speech": {
     "title": "Figures of Speech",
-    "topics": ["history", "publishing"]
+    "topics": ["history", "publishing"],
+    "collection": "scripture-history"
   },
   "gazelem-press": {
     "title": "Gazelem Press",
-    "topics": ["religion", "publishing"]
+    "topics": ["religion", "publishing"],
+    "collection": "scripture-history"
   },
   "homeschool-tool": {
     "title": "Homeschool Print Studio",
-    "topics": ["education", "utility"]
+    "topics": ["education", "utility"],
+    "collection": "education-music"
   },
   "kinderchess": {
     "title": "KinderChess",
-    "topics": ["games", "education"]
+    "topics": ["games", "education"],
+    "collection": "education-music"
   },
   "learn-eme": {
     "title": "Early Modern English Folio",
-    "topics": ["language", "history", "education"]
+    "topics": ["language", "history", "education"],
+    "collection": "language-writing",
+    "featured": true
   },
   "light-reader": {
     "title": "Light Reader",
-    "topics": ["religion", "utility"]
+    "topics": ["religion", "utility"],
+    "collection": "scripture-history"
   },
   "mortgage-investment-analysis-tool": {
     "title": "Mortgage vs. VOO Analyzer",
-    "topics": ["utility"]
+    "topics": ["utility"],
+    "collection": "utilities"
   },
   "mr-gospel-study": {
     "title": "Gospel Study Journal",
     "topics": ["religion", "publishing"],
-    "language": "Python"
+    "language": "Python",
+    "collection": "scripture-history"
   },
   "nlp-easy-reader": {
     "title": "WordLab K–9",
-    "topics": ["language", "education"]
+    "topics": ["language", "education"],
+    "collection": "education-music"
   },
   "resonance-ear": {
     "title": "Resonance — Ear Trainer",
-    "topics": ["music", "education"]
+    "topics": ["music", "education"],
+    "collection": "education-music",
+    "featured": true
   },
   "rounded": {
     "title": "Rounded — Seven Arts",
-    "topics": ["education", "utility"]
+    "topics": ["education", "utility"],
+    "collection": "education-music"
   },
   "runic-reflections": {
     "title": "Runic Reflections",
     "topics": ["publishing", "language"],
-    "language": "Python (Pelican)"
+    "language": "Python (Pelican)",
+    "collection": "language-writing"
   },
   "snake": {
     "title": "Snake Arcade Ultra",
-    "topics": ["games"]
+    "topics": ["games"],
+    "collection": "games-ambient"
   },
   "vocab-to-anki": {
     "title": "Vocab-to-Anki Studio",
-    "topics": ["language", "education"]
+    "topics": ["language", "education"],
+    "collection": "education-music"
   }
 }

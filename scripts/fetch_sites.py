@@ -641,6 +641,8 @@ def build_site_record(
         "url": resolve_pages_url(repo, override, username, token),
         "description": description,
         "topics": topics,
+        "collection": str(override.get("collection") or "").strip(),
+        "featured": bool(override.get("featured", False)),
         "language": language,
         "languages": cleaned_langs,
         "commits": int(telemetry.get("commits") or 0),

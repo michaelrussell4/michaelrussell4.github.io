@@ -126,7 +126,7 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/data
-          cp index.html _site/
+          cp index.html projects.html _site/
           cp -r css js assets _site/
           cp data/sites.json _site/data/
           touch _site/.nojekyll
