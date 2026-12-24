@@ -933,65 +933,55 @@ function renderDomainLanguageMatrix(container, sites, tooltip, callbacks) {
   if (!container) return;
   container.replaceChildren();
 
-  const domainCounts = new Map();
+  const catCounts = new Map();
   const langCounts = new Map();
 
-  for (const site of sites) {
-    for (const rawTopic of site.topics || []) {
-      const topic = String(rawTopic).trim().toLowerCase();
-      if (topic) domainCounts.set(topic, (domainCounts.get(topic) || 0) + 1);
-    }
-    const langs = site.languages && site.languages.length
+  const getSiteLangs = (site) =>
+    (site.languages && site.languages.length
       ? site.languages
       : site.language
         ? [String(site.language).split('(')[0].trim()]
-        : [];
-    for (const lang of langs) {
-      if (lang && lang !== 'Rich Text Format') {
-        langCounts.set(lang, (langCounts.get(lang) || 0) + 1);
-      }
+        : []
+    ).filter((lang) => lang && lang !== 'Rich Text Format');
+
+  for (const site of sites) {
+    const colId = inferCollection(site);
+    catCounts.set(colId, (catCounts.get(colId) || 0) + 1);
+    for (const lang of getSiteLangs(site)) {
+      langCounts.set(lang, (langCounts.get(lang) || 0) + 1);
     }
   }
 
-  const domains = Array.from(domainCounts.entries())
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([topic]) => topic);
-
+  const categories = COLLECTIONS.filter((col) => (catCounts.get(col.id) || 0) > 0);
   const languages = Array.from(langCounts.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 6)
     .map(([lang]) => lang);
 
-  if (!domains.length || !languages.length) return;
+  if (!categories.length || !languages.length) return;
 
   const cellBuckets = new Map();
   let maxCellCount = 1;
 
-  for (const domain of domains) {
+  for (const col of categories) {
     for (const lang of languages) {
-      const matches = sites.filter((site) => {
-        const topics = (site.topics || []).map((t) => String(t).trim().toLowerCase());
-        const siteLangs = site.languages && site.languages.length
-          ? site.languages
-          : site.language
-            ? [String(site.language).split('(')[0].trim()]
-            : [];
-        return topics.includes(domain) && siteLangs.includes(lang);
-      });
-      cellBuckets.set(`${domain}::${lang}`, matches);
+      const matches = sites.filter(
+        (site) => inferCollection(site) === col.id && getSiteLangs(site).includes(lang)
+      );
+      cellBuckets.set(`${col.id}::${lang}`, matches);
       if (matches.length > maxCellCount) maxCellCount = matches.length;
     }
   }
 
   const table = document.createElement('div');
   table.className = 'matrix-grid';
-  table.style.gridTemplateColumns = `minmax(88px, auto) repeat(${languages.length}, minmax(0, 1fr))`;
+  table.style.gridTemplateColumns = `minmax(122px, auto) repeat(${languages.length}, minmax(0, 1fr))`;
   table.setAttribute('role', 'grid');
-  table.setAttribute('aria-label', 'Domain by Programming Language co-occurrence matrix');
+  table.setAttribute('aria-label', 'Category by Programming Language co-occurrence matrix');
 
   const corner = document.createElement('div');
   corner.className = 'matrix-corner';
-  corner.textContent = 'Domain \\ Lang';
+  corner.textContent = 'Category \\ Lang';
   table.appendChild(corner);
 
   const colHeaders = new Map();
@@ -1004,14 +994,17 @@ function renderDomainLanguageMatrix(container, sites, tooltip, callbacks) {
     colHeaders.set(lang, colHead);
   }
 
-  for (const domain of domains) {
+  for (const col of categories) {
     const rowHead = document.createElement('div');
     rowHead.className = 'matrix-row-head';
-    rowHead.textContent = formatTopic(domain);
+    rowHead.textContent = col.short;
+    if (col.label !== col.short) {
+      rowHead.title = col.label;
+    }
     table.appendChild(rowHead);
 
     for (const lang of languages) {
-      const matches = cellBuckets.get(`${domain}::${lang}`) || [];
+      const matches = cellBuckets.get(`${col.id}::${lang}`) || [];
       const count = matches.length;
       const cell = document.createElement('button');
       cell.type = 'button';
@@ -1019,17 +1012,21 @@ function renderDomainLanguageMatrix(container, sites, tooltip, callbacks) {
       if (count === 0) {
         cell.classList.add('is-empty');
         cell.disabled = true;
-        cell.setAttribute('aria-label', `${formatTopic(domain)} and ${lang}: 0 projects`);
+        cell.setAttribute('aria-label', `${col.label} and ${lang}: 0 projects`);
       } else {
         const level = Math.max(1, Math.min(4, Math.ceil((count / maxCellCount) * 4)));
         cell.classList.add(`matrix-lvl-${level}`);
         cell.textContent = String(count);
         cell.setAttribute(
           'aria-label',
-          `${formatTopic(domain)} and ${lang}: ${count} ${count === 1 ? 'project' : 'projects'}`
+          `${col.label} and ${lang}: ${count} ${count === 1 ? 'project' : 'projects'}`
         );
         cell.addEventListener('click', () => {
-          callbacks.onFilterIntersection?.(domain, lang);
+          if (callbacks.onFilterCategoryLanguage) {
+            callbacks.onFilterCategoryLanguage(col.id, lang);
+          } else {
+            callbacks.onFilterIntersection?.(col.id, lang);
+          }
         });
       }
 
@@ -1040,7 +1037,7 @@ function renderDomainLanguageMatrix(container, sites, tooltip, callbacks) {
         const names = matches.map((s) => s.title || s.name).join(', ');
         tooltip.show(
           event,
-          `${formatTopic(domain)} × ${lang}`,
+          `${col.label} × ${lang}`,
           [
             `${count} ${count === 1 ? 'live site' : 'live sites'}`,
             names ? `${names}` : 'No projects at this intersection',
