@@ -855,12 +855,14 @@ function renderMonthlyChart(container, analytics, tooltip) {
   const months = analytics?.monthly_contributions || [];
   if (!months.length) return;
 
-  const maxCount = Math.max(1, ...months.map((m) => Number(m.count || 0)));
+  const counts = months.map((m) => Number(m.count || 0));
+  const maxCount = Math.max(1, ...counts);
+  const meanCount = counts.reduce((acc, v) => acc + v, 0) / counts.length;
   const width = 520;
-  const height = 148;
+  const height = 212;
   const padX = 12;
-  const topY = 22;
-  const baseY = 122;
+  const topY = 26;
+  const baseY = 186;
   const plotH = baseY - topY;
   const slotW = (width - padX * 2) / months.length;
   const barW = Math.max(14, slotW - 10);
@@ -881,6 +883,26 @@ function renderMonthlyChart(container, analytics, tooltip) {
       class: 'chart-baseline',
     })
   );
+
+  const meanY = baseY - (meanCount / maxCount) * plotH;
+  svg.appendChild(
+    svgEl('line', {
+      x1: padX,
+      y1: meanY.toFixed(1),
+      x2: width - padX,
+      y2: meanY.toFixed(1),
+      class: 'mean-ref-line',
+    })
+  );
+
+  const meanText = svgEl('text', {
+    x: width - padX,
+    y: (meanY - 5).toFixed(1),
+    'text-anchor': 'end',
+    class: 'mean-ref-label',
+  });
+  meanText.textContent = `μ = ${meanCount.toFixed(1)}`;
+  svg.appendChild(meanText);
 
   months.forEach((item, idx) => {
     const count = Number(item.count || 0);
@@ -911,7 +933,7 @@ function renderMonthlyChart(container, analytics, tooltip) {
 
     const label = svgEl('text', {
       x: (x + barW / 2).toFixed(1),
-      y: height - 6,
+      y: height - 8,
       'text-anchor': 'middle',
       class: 'axis-label',
     });
@@ -927,6 +949,84 @@ function renderMonthlyChart(container, analytics, tooltip) {
   });
 
   container.appendChild(svg);
+}
+
+function renderActivityStats(container, analytics) {
+  if (!container) return;
+  container.replaceChildren();
+
+  const weeks = analytics?.calendar_weeks || [];
+  const allDays = [];
+  for (const week of weeks) {
+    for (const entry of week) {
+      if (entry.length >= 2 && entry[0]) {
+        allDays.push([String(entry[0]), Number(entry[1] || 0)]);
+      }
+    }
+  }
+  allDays.sort((a, b) => a[0].localeCompare(b[0]));
+
+  let bestStreak = 0;
+  let currentStreak = 0;
+  for (const [, count] of allDays) {
+    if (count > 0) {
+      currentStreak += 1;
+      if (currentStreak > bestStreak) bestStreak = currentStreak;
+    } else {
+      currentStreak = 0;
+    }
+  }
+
+  const summary = analytics?.summary || {};
+  const total = Number(summary.contributions_12m ?? 0);
+  const activeDays = Number(summary.active_days_12m ?? 0);
+  const avgActive = activeDays > 0 ? (total / activeDays).toFixed(1) : '0.0';
+
+  const months = analytics?.monthly_contributions || [];
+  let topMonth = null;
+  for (const m of months) {
+    if (!topMonth || Number(m.count || 0) > Number(topMonth.count || 0)) {
+      topMonth = m;
+    }
+  }
+
+  const items = [
+    {
+      label: 'Longest Streak',
+      value: `${bestStreak} ${bestStreak === 1 ? 'day' : 'days'}`,
+      sub: 'Consecutive active days',
+    },
+    {
+      label: 'Avg / Active Day',
+      value: avgActive,
+      sub: `Across ${activeDays} active days`,
+    },
+    {
+      label: 'Busiest Month',
+      value: topMonth ? `${topMonth.label} · ${topMonth.count}` : '—',
+      sub: 'Peak monthly output',
+    },
+  ];
+
+  for (const item of items) {
+    const tile = document.createElement('div');
+    tile.className = 'activity-stat';
+
+    const label = document.createElement('div');
+    label.className = 'activity-stat-label';
+    label.textContent = item.label;
+
+    const value = document.createElement('div');
+    value.className = 'activity-stat-value';
+    value.textContent = item.value;
+
+    const sub = document.createElement('div');
+    sub.className = 'activity-stat-sub';
+    sub.textContent = item.sub;
+
+    tile.append(label, value, sub);
+    container.appendChild(tile);
+  }
 }
 
 function renderDomainLanguageMatrix(container, sites, tooltip, callbacks) {
@@ -1315,7 +1415,13 @@ function renderLanguageChart(container, noteEl, metricGroup, analytics, tooltip,
       });
       row.addEventListener('pointermove', (event) => tooltip.move(event));
       row.addEventListener('pointerleave', () => tooltip.hide());
-      row.addEventListener('click', () => callbacks.onSearchText?.(lang.name));
+      row.addEventListener('click', () => {
+        if (callbacks.onFilterLanguage) {
+          callbacks.onFilterLanguage(lang.name);
+        } else {
+          callbacks.onSearchText?.(lang.name);
+        }
+      });
 
       container.appendChild(row);
     }
@@ -1359,6 +1465,10 @@ export function initAnalytics(payload, callbacks = {}) {
     document.getElementById('monthly-chart-wrap'),
     analytics,
     tooltip
+  );
+  renderActivityStats(
+    document.getElementById('activity-stats'),
+    analytics
   );
   renderLanguageChart(
     document.getElementById('language-chart-wrap'),

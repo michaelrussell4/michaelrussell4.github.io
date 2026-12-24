@@ -1161,6 +1161,11 @@ html[data-theme="dark"] .btn-card-primary:hover {
   gap: 1.25rem;
 }
 
+.analytics-grid > .viz-panel {
+  display: flex;
+  flex-direction: column;
+}
+
 .heatmap-scroll {
   overflow-x: auto;
   padding-bottom: 0.35rem;
@@ -1219,8 +1224,60 @@ html[data-theme="dark"] .btn-card-primary:hover {
 
 .subchart-block {
   margin-top: 1.1rem;
+  margin-bottom: 0.95rem;
   padding-top: 0.95rem;
   border-top: 1px solid var(--border);
+}
+
+.activity-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+}
+
+.activity-stat {
+  padding: 0.58rem 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  min-width: 0;
+}
+
+.activity-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activity-stat-value {
+  margin-top: 0.16rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.activity-stat-sub {
+  margin-top: 0.14rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 520px) {
+  .activity-stats {
+    grid-template-columns: 1fr;
+  }
 }
 
 .subchart-title {
@@ -1322,7 +1379,8 @@ html[data-theme="dark"] .btn-card-primary:hover {
 }
 
 .viz-footnote {
-  margin: 0.95rem 0 0;
+  margin: auto 0 0;
+  padding-top: 0.95rem;
   font-size: 0.77rem;
   color: var(--text-muted);
   line-height: 1.45;
