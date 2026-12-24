@@ -1028,26 +1028,42 @@ html[data-theme="dark"] .btn-card-primary:hover {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 290px;
+  min-height: 340px;
   touch-action: none;
   user-select: none;
 }
 
+.net-zone-divider {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  opacity: 0.55;
+}
+
+.net-zone-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--text-muted);
+}
+
 .net-edge {
+  fill: none;
   stroke: var(--border-strong);
   stroke-width: 1.25;
-  stroke-opacity: 0.62;
+  stroke-opacity: 0.22;
   transition: stroke-opacity 0.14s ease, stroke-width 0.14s ease;
 }
 
 .net-edge.is-active {
   stroke: var(--accent);
-  stroke-width: 2.2;
-  stroke-opacity: 0.95;
+  stroke-width: 2.1;
+  stroke-opacity: 0.92;
 }
 
 .net-edge.is-dimmed {
-  stroke-opacity: 0.12;
+  stroke-opacity: 0.05;
 }
 
 .net-node {

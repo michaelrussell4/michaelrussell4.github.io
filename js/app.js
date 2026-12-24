@@ -83,6 +83,8 @@ async function init() {
 
     renderFeatured();
     initAnalytics(payload, {
+      onFilterCollection: (collection) => navigateToDirectory({ collection }),
+      onFilterLanguage: (lang) => navigateToDirectory({ lang }),
       onFilterTopic: (topic) => navigateToDirectory({ topic }),
       onSearchText: (query) => navigateToDirectory({ q: query }),
       onFilterIntersection: (topic, lang) => navigateToDirectory({ topic, q: lang }),

@@ -52,10 +52,12 @@ export const TOPIC_DISPLAY_MAP = {
   ai: 'AI',
   api: 'API',
   bom: 'BoM',
+  diy: 'DIY',
   epub: 'EPUB',
   lds: 'LDS',
   ml: 'ML',
   nlp: 'NLP',
+  pdf: 'PDF',
 };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';

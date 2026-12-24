@@ -1,13 +1,17 @@
+import { COLLECTIONS, inferCollection } from './catalog.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const TOPIC_DISPLAY_MAP = {
   ai: 'AI',
   api: 'API',
   bom: 'BoM',
+  diy: 'DIY',
   epub: 'EPUB',
   lds: 'LDS',
   ml: 'ML',
   nlp: 'NLP',
+  pdf: 'PDF',
 };
 
 function formatTopic(topic) {
@@ -156,31 +160,34 @@ function renderKpis(container, analytics, siteCount) {
 }
 
 function buildNetworkModel(sites, analytics) {
+  const width = 960;
+  const height = 540;
   const nodes = [];
   const edges = [];
   const nodeMap = new Map();
 
-  const topicSet = new Set();
   const langCounts = new Map();
+  const catCounts = new Map();
 
-  for (const site of sites) {
-    for (const topic of site.topics || []) {
-      const clean = String(topic).trim().toLowerCase();
-      if (clean) topicSet.add(clean);
-    }
-    const siteLangs = (site.languages && site.languages.length
+  const getSiteLangs = (site) =>
+    (site.languages && site.languages.length
       ? site.languages
       : site.language
         ? [String(site.language).split('(')[0].trim()]
         : []
-    ).slice(0, 3);
-    for (const lang of siteLangs) {
-      if (!lang || lang === 'Rich Text Format') continue;
+    )
+      .filter((lang) => lang && lang !== 'Rich Text Format')
+      .slice(0, 3);
+
+  for (const site of sites) {
+    const colId = inferCollection(site);
+    catCounts.set(colId, (catCounts.get(colId) || 0) + 1);
+    for (const lang of getSiteLangs(site)) {
       langCounts.set(lang, (langCounts.get(lang) || 0) + 1);
     }
   }
 
-  const domains = Array.from(topicSet).sort();
+  const activeCategories = COLLECTIONS.filter((col) => (catCounts.get(col.id) || 0) > 0);
   const coreLanguages = Array.from(langCounts.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 6)
@@ -190,83 +197,113 @@ function buildNetworkModel(sites, analytics) {
     (analytics?.languages || []).map((l) => [l.name, l.color])
   );
 
-  // Seed domains in left arc, languages in right arc, projects in center field.
-  domains.forEach((domain, idx) => {
-    const angle = -0.95 + (domains.length > 1 ? (idx / (domains.length - 1)) * 1.9 : 0);
+  // Left cluster: curated Category hubs, anchored strictly in the left zone.
+  const catYMin = 86;
+  const catYMax = 486;
+  const catNodeMap = new Map();
+  activeCategories.forEach((col, idx) => {
+    const count = catCounts.get(col.id) || 0;
+    const t = activeCategories.length > 1 ? idx / (activeCategories.length - 1) : 0.5;
+    const y = catYMin + t * (catYMax - catYMin);
+    const arc = Math.sin(t * Math.PI);
+    const x = 108 + arc * 30;
     const node = {
-      id: `domain:${domain}`,
+      id: `domain:${col.id}`,
       kind: 'domain',
-      rawKey: domain,
-      label: formatTopic(domain),
-      x: 165 + Math.cos(angle) * 45,
-      y: 215 + Math.sin(angle) * 145,
+      rawKey: col.id,
+      label: col.label,
+      color: col.color,
+      x,
+      y,
       vx: 0,
       vy: 0,
-      r: 15,
+      r: Math.max(12, Math.min(18, 10 + Math.sqrt(count) * 2)),
       degree: 0,
     };
     nodes.push(node);
     nodeMap.set(node.id, node);
+    catNodeMap.set(col.id, node);
   });
 
+  // Right cluster: top 6 Languages (initially placed; ordered by barycenter below).
+  const langNodeMap = new Map();
   coreLanguages.forEach((lang, idx) => {
-    const angle = -0.95 + (coreLanguages.length > 1 ? (idx / (coreLanguages.length - 1)) * 1.9 : 0);
+    const t = coreLanguages.length > 1 ? idx / (coreLanguages.length - 1) : 0.5;
+    const y = 86 + t * 400;
     const node = {
       id: `lang:${lang}`,
       kind: 'language',
       rawKey: lang,
       label: lang,
       color: langColorLookup.get(lang) || '#f59e0b',
-      x: 795 - Math.cos(angle) * 45,
-      y: 215 + Math.sin(angle) * 145,
+      x: 845,
+      y,
       vx: 0,
       vy: 0,
-      r: 14,
+      r: 13,
       degree: 0,
     };
     nodes.push(node);
     nodeMap.set(node.id, node);
+    langNodeMap.set(lang, node);
   });
 
-  sites.forEach((site, idx) => {
-    const angle = (idx / Math.max(1, sites.length)) * Math.PI * 2;
+  // Center cluster: seed projects grouped by their Category band in staggered columns.
+  const catRank = new Map(activeCategories.map((col, idx) => [col.id, idx]));
+  const groupedSites = [...sites].sort((a, b) => {
+    const cA = catRank.get(inferCollection(a)) ?? 99;
+    const cB = catRank.get(inferCollection(b)) ?? 99;
+    if (cA !== cB) return cA - cB;
+    return String(a.title || a.name).localeCompare(String(b.title || b.name));
+  });
+
+  const projectNodes = [];
+  const zoneXMin = 292;
+  const zoneXMax = 692;
+  const zoneYMin = 58;
+  const zoneYMax = 506;
+  const cols = 4;
+  const rows = Math.max(1, Math.ceil(groupedSites.length / cols));
+  const colStep = (zoneXMax - zoneXMin - 20) / Math.max(1, cols - 1);
+  const rowStep = (zoneYMax - zoneYMin - 4) / Math.max(1, rows - 1);
+
+  groupedSites.forEach((site, idx) => {
+    const row = Math.floor(idx / cols);
+    const col = idx % cols;
+    const staggerX = row % 2 === 1 ? 18 : -10;
+    const seedX = Math.max(zoneXMin, Math.min(zoneXMax, zoneXMin + 10 + col * colStep + staggerX));
+    const seedY = Math.max(zoneYMin, Math.min(zoneYMax, zoneYMin + 2 + row * rowStep));
     const commits = Number(site.commits || 1);
-    const radius = Math.max(7.5, Math.min(13, 6.5 + Math.sqrt(commits) * 0.85));
+    const radius = Math.max(6.8, Math.min(12.2, 6 + Math.sqrt(commits) * 0.78));
+    const colId = inferCollection(site);
+
     const node = {
       id: `site:${site.name}`,
       kind: 'project',
       rawKey: site.name,
       label: site.title || site.name,
       site,
-      x: 480 + Math.cos(angle) * 120,
-      y: 215 + Math.sin(angle) * 105,
+      categoryId: colId,
+      x: seedX,
+      y: seedY,
       vx: 0,
       vy: 0,
       r: radius,
       degree: 0,
     };
     nodes.push(node);
+    projectNodes.push(node);
     nodeMap.set(node.id, node);
 
-    for (const topic of site.topics || []) {
-      const clean = String(topic).trim().toLowerCase();
-      const targetId = `domain:${clean}`;
-      if (nodeMap.has(targetId)) {
-        edges.push({ source: node.id, target: targetId, kind: 'domains' });
-      }
+    const catNode = catNodeMap.get(colId);
+    if (catNode) {
+      edges.push({ source: node.id, target: catNode.id, kind: 'domains' });
     }
 
-    const siteLangs = (site.languages && site.languages.length
-      ? site.languages
-      : site.language
-        ? [String(site.language).split('(')[0].trim()]
-        : []
-    ).slice(0, 3);
-
-    for (const lang of siteLangs) {
-      const targetId = `lang:${lang}`;
-      if (nodeMap.has(targetId)) {
-        edges.push({ source: node.id, target: targetId, kind: 'languages' });
+    for (const lang of getSiteLangs(site)) {
+      const langNode = langNodeMap.get(lang);
+      if (langNode) {
+        edges.push({ source: node.id, target: langNode.id, kind: 'languages' });
       }
     }
   });
@@ -278,68 +315,98 @@ function buildNetworkModel(sites, analytics) {
     if (b) b.degree += 1;
   }
 
-  // Deterministic force-relaxed layout (zero Math.random jitter).
-  const width = 960;
-  const height = 430;
-  const iterations = 150;
+  // Size language hubs by degree.
+  for (const langNode of langNodeMap.values()) {
+    langNode.r = Math.max(12, Math.min(17, 10 + Math.sqrt(langNode.degree) * 1.3));
+  }
+
+  // Build adjacency lookups for fast barycentric pulls.
+  const projectLangTargets = new Map();
+  for (const pNode of projectNodes) {
+    projectLangTargets.set(pNode.id, []);
+  }
+  for (const edge of edges) {
+    if (edge.kind === 'languages' && projectLangTargets.has(edge.source)) {
+      projectLangTargets.get(edge.source).push(nodeMap.get(edge.target));
+    }
+  }
+
+  // Order right-side language hubs by average connected project Y to minimize crossings.
+  const langOrder = Array.from(langNodeMap.values()).map((langNode) => {
+    const connected = edges
+      .filter((e) => e.kind === 'languages' && e.target === langNode.id)
+      .map((e) => nodeMap.get(e.source))
+      .filter(Boolean);
+    const avgY = connected.length
+      ? connected.reduce((acc, n) => acc + n.y, 0) / connected.length
+      : langNode.y;
+    return { node: langNode, avgY };
+  });
+  langOrder.sort((a, b) => a.avgY - b.avgY || a.node.label.localeCompare(b.node.label));
+  langOrder.forEach(({ node }, idx) => {
+    const t = langOrder.length > 1 ? idx / (langOrder.length - 1) : 0.5;
+    const y = 86 + t * 400;
+    const arc = Math.sin(t * Math.PI);
+    node.x = 858 - arc * 26;
+    node.y = y;
+  });
+
+  // Relax ONLY project nodes so Category & Language hubs remain firmly anchored in their clusters.
+  const iterations = 140;
+  const rx = 86;
+  const ry = 32;
+  const centerX = (zoneXMin + zoneXMax) / 2;
 
   for (let step = 0; step < iterations; step += 1) {
     const alpha = 1 - step / iterations;
 
-    for (let i = 0; i < nodes.length; i += 1) {
-      const a = nodes[i];
-      for (let j = i + 1; j < nodes.length; j += 1) {
-        const b = nodes[j];
+    // Elliptical label-aware repulsion between project nodes.
+    for (let i = 0; i < projectNodes.length; i += 1) {
+      const a = projectNodes[i];
+      for (let j = i + 1; j < projectNodes.length; j += 1) {
+        const b = projectNodes[j];
         let dx = b.x - a.x;
         let dy = b.y - a.y;
-        let distSq = dx * dx + dy * dy;
-        if (distSq < 1) {
+        if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) {
           dx = 1;
           dy = 0.5;
-          distSq = 1.25;
         }
-        const dist = Math.sqrt(distSq);
-        const sameKindBoost = a.kind === b.kind ? 1.55 : 1;
-        const repulse = ((2800 * sameKindBoost) / distSq) * alpha;
-        const fx = (dx / dist) * repulse;
-        const fy = (dy / dist) * repulse;
-        a.vx -= fx;
-        a.vy -= fy;
-        b.vx += fx;
-        b.vy += fy;
+        const nx = dx / rx;
+        const ny = dy / ry;
+        const normDist = Math.sqrt(nx * nx + ny * ny);
+        if (normDist < 1) {
+          const strength = (1 - normDist) * 0.55;
+          const pushX = (nx / normDist) * rx * strength;
+          const pushY = (ny / normDist) * ry * strength;
+          a.vx -= pushX * 0.22;
+          a.vy -= pushY * 0.28;
+          b.vx += pushX * 0.22;
+          b.vy += pushY * 0.28;
+        }
       }
     }
 
-    for (const edge of edges) {
-      const a = nodeMap.get(edge.source);
-      const b = nodeMap.get(edge.target);
-      if (!a || !b) continue;
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
-      const ideal = edge.kind === 'domains' ? 145 : 155;
-      const pull = (dist - ideal) * 0.032 * alpha;
-      const fx = (dx / dist) * pull;
-      const fy = (dy / dist) * pull;
-      a.vx += fx;
-      a.vy += fy;
-      b.vx -= fx;
-      b.vy -= fy;
-    }
+    // Gentle vertical barycentric pull toward connected Category (0.7) & Languages (0.3).
+    for (const pNode of projectNodes) {
+      const catNode = catNodeMap.get(pNode.categoryId);
+      const langs = projectLangTargets.get(pNode.id) || [];
+      const catY = catNode ? catNode.y : height / 2;
+      const langY = langs.length
+        ? langs.reduce((acc, n) => acc + n.y, 0) / langs.length
+        : catY;
+      const targetY = langs.length ? catY * 0.7 + langY * 0.3 : catY;
 
-    for (const node of nodes) {
-      const targetX = node.kind === 'domain' ? 185 : node.kind === 'language' ? 775 : 480;
-      node.vx += (targetX - node.x) * 0.018 * alpha;
-      node.vy += (height / 2 - node.y) * 0.014 * alpha;
+      pNode.vy += (targetY - pNode.y) * 0.032 * alpha;
+      pNode.vx += (centerX - pNode.x) * 0.012 * alpha;
 
-      node.vx *= 0.78;
-      node.vy *= 0.78;
-      node.x = Math.max(84, Math.min(width - 84, node.x + node.vx));
-      node.y = Math.max(38, Math.min(height - 38, node.y + node.vy));
+      pNode.vx *= 0.62;
+      pNode.vy *= 0.62;
+      pNode.x = Math.max(zoneXMin, Math.min(zoneXMax, pNode.x + pNode.vx));
+      pNode.y = Math.max(zoneYMin, Math.min(zoneYMax, pNode.y + pNode.vy));
     }
   }
 
-  return { nodes, edges, nodeMap };
+  return { nodes, edges, nodeMap, width, height };
 }
 
 function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
@@ -349,22 +416,44 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
   if (!svg) return;
 
   const model = buildNetworkModel(sites, analytics);
+  const { width, height } = model;
   let activeMode = 'all';
   let hoveredId = null;
   let selectedId = null;
   let draggingNode = null;
   let dragMoved = false;
 
+  const zonesLayer = svgEl('g', { class: 'network-zones', 'aria-hidden': 'true' });
+  zonesLayer.append(
+    svgEl('line', { x1: 236, y1: 34, x2: 236, y2: 524, class: 'net-zone-divider' }),
+    svgEl('line', { x1: 746, y1: 34, x2: 746, y2: 524, class: 'net-zone-divider' })
+  );
+  const zoneHeaders = [
+    [122, 'CATEGORIES'],
+    [492, `LIVE PROJECTS (${sites.length})`],
+    [846, 'LANGUAGES'],
+  ];
+  for (const [x, textLabel] of zoneHeaders) {
+    const t = svgEl('text', {
+      x,
+      y: 22,
+      'text-anchor': 'middle',
+      class: 'net-zone-label',
+    });
+    t.textContent = textLabel;
+    zonesLayer.appendChild(t);
+  }
+
   const edgesLayer = svgEl('g', { class: 'network-edges' });
   const nodesLayer = svgEl('g', { class: 'network-nodes' });
-  svg.replaceChildren(edgesLayer, nodesLayer);
+  svg.replaceChildren(zonesLayer, edgesLayer, nodesLayer);
 
   const edgeEls = model.edges.map((edge) => {
-    const line = svgEl('line', {
+    const path = svgEl('path', {
       class: `net-edge net-edge-${edge.kind}`,
     });
-    edgesLayer.appendChild(line);
-    return { edge, line };
+    edgesLayer.appendChild(path);
+    return { edge, path };
   });
 
   const nodeEls = model.nodes.map((node) => {
@@ -372,22 +461,29 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
       class: `net-node net-node-${node.kind}`,
       tabindex: '0',
       role: 'button',
-      'aria-label': `${node.label} (${node.kind})`,
+      'aria-label': `${node.label} (${node.kind === 'domain' ? 'category' : node.kind})`,
     });
 
     const circleAttrs = { r: node.r, cx: 0, cy: 0 };
     if (node.kind === 'language' && node.color) {
       circleAttrs.style = `--node-lang-color: ${node.color}`;
+    } else if (node.kind === 'domain' && node.color) {
+      circleAttrs.style = `--node-domain-color: ${node.color}`;
     }
     const circle = svgEl('circle', circleAttrs);
 
+    const displayText =
+      node.kind === 'project' && node.label.length > 21
+        ? `${node.label.slice(0, 20).trimEnd()}…`
+        : node.label;
+
     const text = svgEl('text', {
       x: 0,
-      y: node.r + 13,
+      y: node.r + 12.5,
       'text-anchor': 'middle',
       class: 'net-label',
     });
-    text.textContent = node.label;
+    text.textContent = displayText;
 
     group.append(circle, text);
     nodesLayer.appendChild(group);
@@ -395,14 +491,15 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
   });
 
   function updatePositions() {
-    for (const { edge, line } of edgeEls) {
+    for (const { edge, path } of edgeEls) {
       const a = model.nodeMap.get(edge.source);
       const b = model.nodeMap.get(edge.target);
       if (!a || !b) continue;
-      line.setAttribute('x1', a.x.toFixed(1));
-      line.setAttribute('y1', a.y.toFixed(1));
-      line.setAttribute('x2', b.x.toFixed(1));
-      line.setAttribute('y2', b.y.toFixed(1));
+      const mx = (a.x + b.x) / 2;
+      path.setAttribute(
+        'd',
+        `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${mx.toFixed(1)} ${a.y.toFixed(1)}, ${mx.toFixed(1)} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
+      );
     }
     for (const { node, group } of nodeEls) {
       group.setAttribute('transform', `translate(${node.x.toFixed(1)}, ${node.y.toFixed(1)})`);
@@ -431,14 +528,14 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
       }
     }
 
-    for (const { edge, line } of edgeEls) {
+    for (const { edge, path } of edgeEls) {
       const visible = isEdgeVisible(edge);
-      line.style.display = visible ? '' : 'none';
+      path.style.display = visible ? '' : 'none';
       if (!visible) continue;
       const active =
         focusId && (edge.source === focusId || edge.target === focusId);
-      line.classList.toggle('is-active', Boolean(active));
-      line.classList.toggle('is-dimmed', Boolean(focusId && !active));
+      path.classList.toggle('is-active', Boolean(active));
+      path.classList.toggle('is-dimmed', Boolean(focusId && !active));
     }
 
     for (const { node, group } of nodeEls) {
@@ -497,13 +594,19 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
       actions.append(openLink, sourceLink);
     } else if (node.kind === 'domain') {
       const count = model.edges.filter((e) => e.target === node.id).length;
-      meta.textContent = ` · Domain Hub connecting ${count} live static projects`;
+      meta.textContent = ` · Category Hub connecting ${count} live static projects`;
 
       const filterBtn = document.createElement('button');
       filterBtn.type = 'button';
       filterBtn.className = 'btn-card-primary';
-      filterBtn.textContent = `Filter Projects by ${node.label} ↑`;
-      filterBtn.addEventListener('click', () => callbacks.onFilterTopic?.(node.rawKey));
+      filterBtn.textContent = `Filter Projects in ${node.label} →`;
+      filterBtn.addEventListener('click', () => {
+        if (callbacks.onFilterCollection) {
+          callbacks.onFilterCollection(node.rawKey);
+        } else {
+          callbacks.onFilterTopic?.(node.rawKey);
+        }
+      });
       actions.appendChild(filterBtn);
     } else if (node.kind === 'language') {
       const count = model.edges.filter((e) => e.target === node.id).length;
@@ -512,8 +615,14 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
       const searchBtn = document.createElement('button');
       searchBtn.type = 'button';
       searchBtn.className = 'btn-card-primary';
-      searchBtn.textContent = `Filter Projects using ${node.label} ↑`;
-      searchBtn.addEventListener('click', () => callbacks.onSearchText?.(node.rawKey));
+      searchBtn.textContent = `Filter Projects using ${node.label} →`;
+      searchBtn.addEventListener('click', () => {
+        if (callbacks.onFilterLanguage) {
+          callbacks.onFilterLanguage(node.rawKey);
+        } else {
+          callbacks.onSearchText?.(node.rawKey);
+        }
+      });
       actions.appendChild(searchBtn);
     }
 
@@ -534,8 +643,8 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
 
   function clientToSvg(clientX, clientY) {
     const rect = svg.getBoundingClientRect();
-    const scaleX = 960 / Math.max(1, rect.width);
-    const scaleY = 430 / Math.max(1, rect.height);
+    const scaleX = width / Math.max(1, rect.width);
+    const scaleY = height / Math.max(1, rect.height);
     return {
       x: (clientX - rect.left) * scaleX,
       y: (clientY - rect.top) * scaleY,
@@ -550,14 +659,14 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
         node.kind === 'project'
           ? `${(node.site?.languages || []).join(', ') || node.site?.language || 'Static'} · ${node.site?.commits || 0} commits`
           : node.kind === 'domain'
-            ? `Domain Hub · ${node.degree} connected sites`
+            ? `Category Hub · ${node.degree} connected sites`
             : `Language · ${node.degree} connected sites`;
       const preferSide =
         node.kind === 'domain'
           ? 'left'
           : node.kind === 'language'
             ? 'right'
-            : node.x < 480
+            : node.x < width / 2
               ? 'left'
               : 'right';
       tooltip.show(event, node.label, [subtitle, 'Click to inspect · Drag to reposition'], {
@@ -585,8 +694,8 @@ function renderNetworkGraph(sites, analytics, tooltip, callbacks) {
       if (draggingNode !== node) return;
       dragMoved = true;
       const pt = clientToSvg(event.clientX, event.clientY);
-      node.x = Math.max(50, Math.min(910, pt.x));
-      node.y = Math.max(30, Math.min(400, pt.y));
+      node.x = Math.max(45, Math.min(915, pt.x));
+      node.y = Math.max(42, Math.min(512, pt.y));
       updatePositions();
     });
 

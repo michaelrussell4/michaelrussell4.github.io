@@ -223,24 +223,24 @@
             <div>
               <h3>Project Ecosystem Network</h3>
               <p class="viz-sub">
-                Interactive force-relaxed graph linking domains, live sites, and core languages (hover to trace, drag nodes, click to inspect).
+                Three-cluster graph linking categories, live sites, and core languages (hover to trace, drag nodes, click to inspect).
               </p>
             </div>
             <div id="network-mode-group" class="segmented-control" role="group" aria-label="Network link filter">
               <button type="button" class="seg-btn" data-mode="all" aria-pressed="true">All Links</button>
-              <button type="button" class="seg-btn" data-mode="domains" aria-pressed="false">Domains</button>
+              <button type="button" class="seg-btn" data-mode="domains" aria-pressed="false">Categories</button>
               <button type="button" class="seg-btn" data-mode="languages" aria-pressed="false">Languages</button>
             </div>
           </div>
 
           <div class="network-legend" aria-hidden="true">
-            <span class="legend-item"><span class="legend-dot legend-domain"></span> Domain Hub</span>
+            <span class="legend-item"><span class="legend-dot legend-domain"></span> Category Hub</span>
             <span class="legend-item"><span class="legend-dot legend-project"></span> Live Site (sized by commits)</span>
             <span class="legend-item"><span class="legend-dot legend-language"></span> Language</span>
           </div>
 
           <div id="network-graph-wrap" class="network-wrap">
-            <svg id="network-svg" viewBox="0 0 960 430" role="img" aria-label="Interactive network graph of projects, domains, and programming languages"></svg>
+            <svg id="network-svg" viewBox="0 0 960 540" role="img" aria-label="Interactive network graph of categories, projects, and programming languages"></svg>
           </div>
 
           <div id="network-selection" class="network-selection" aria-live="polite">
