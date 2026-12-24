@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 USERNAME = os.environ.get("GITHUB_USERNAME", "michaelrussell4")
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OVERRIDES_PATH = ROOT_DIR / "data" / "overrides.json"
+FEATURED_PATH = ROOT_DIR / "data" / "featured.json"
 OUTPUT_PATH = ROOT_DIR / "data" / "sites.json"
 
 API_BASE = "https://api.github.com"
@@ -365,6 +366,29 @@ def load_overrides(path: Path = OVERRIDES_PATH) -> dict[str, dict[str, Any]]:
     return load_json_file(path)
 
 
+def load_featured(path: Path = FEATURED_PATH) -> list[str]:
+    """Load ordered featured repository slugs from data/featured.json."""
+    if not path.exists():
+        return []
+    try:
+        with path.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        return []
+    if not isinstance(data, list):
+        return []
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for item in data:
+        if not isinstance(item, str):
+            continue
+        slug = item.strip()
+        if slug and slug not in seen:
+            seen.add(slug)
+            ordered.append(slug)
+    return ordered
+
+
 def is_clean_language_entry(name: str, byte_size: int) -> bool:
     """Return True if a GitHub language breakdown entry represents authored code."""
     if name in NON_CODE_LANGUAGES:
@@ -607,6 +631,7 @@ def build_site_record(
     username: str = USERNAME,
     token: str = "",
     repo_telemetry: dict[str, Any] | None = None,
+    featured_order: list[str] | None = None,
 ) -> dict[str, Any]:
     """Transform a raw GitHub repository object into a hub site entry."""
     name = repo["name"]
@@ -626,6 +651,12 @@ def build_site_record(
     topics = _normalize_topics([*base_topics, *(override.get("extra_topics") or [])])
     language = str(override.get("language") or "").strip() or repo.get("language")
 
+    is_featured = (
+        name in set(featured_order)
+        if featured_order
+        else bool(override.get("featured", False))
+    )
+
     telemetry = repo_telemetry or {}
     cleaned_langs = [
         item["name"] for item in (telemetry.get("languages") or [])[:4]
@@ -642,7 +673,7 @@ def build_site_record(
         "description": description,
         "topics": topics,
         "collection": str(override.get("collection") or "").strip(),
-        "featured": bool(override.get("featured", False)),
+        "featured": is_featured,
         "language": language,
         "languages": cleaned_langs,
         "commits": int(telemetry.get("commits") or 0),
@@ -677,6 +708,7 @@ def main() -> None:
     """Fetch eligible GitHub Pages sites and account analytics into data/sites.json."""
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     overrides = load_overrides()
+    featured_order = load_featured()
     existing_data = load_json_file(OUTPUT_PATH)
     raw_repos = fetch_owner_repos(USERNAME, token)
 
@@ -692,6 +724,7 @@ def main() -> None:
             USERNAME,
             token,
             repo_telemetry=repo_telemetry_map.get(repo["name"]),
+            featured_order=featured_order,
         )
         for repo in eligible
     ]
@@ -711,6 +744,7 @@ def main() -> None:
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "owner": USERNAME,
         "count": len(sites),
+        "featured": featured_order,
         "sites": sites,
         "analytics": analytics,
     }

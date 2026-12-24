@@ -12,8 +12,7 @@
   "bach-docs": {
     "title": "J.S. Bach Compendium",
     "topics": ["music", "history"],
-    "collection": "education-music",
-    "featured": true
+    "collection": "education-music"
   },
   "bom-essays": {
     "title": "Book of Mormon Essays",
@@ -38,8 +37,7 @@
   "chess-lens": {
     "title": "ChessLens",
     "topics": ["games", "education"],
-    "collection": "games-ambient",
-    "featured": true
+    "collection": "games-ambient"
   },
   "chime-rhymes": {
     "title": "Chime — Rhyme Finder",
@@ -79,8 +77,7 @@
   "file-alchemy": {
     "title": "File Alchemy",
     "topics": ["utility", "converter", "epub", "privacy"],
-    "collection": "utilities",
-    "featured": true
+    "collection": "utilities"
   },
   "gazelem-press": {
     "title": "Gazelem Press",
@@ -131,14 +128,12 @@
   "pdf-studio": {
     "title": "PDF Studio",
     "topics": ["pdf", "utility", "privacy"],
-    "collection": "utilities",
-    "featured": true
+    "collection": "utilities"
   },
   "pixel-studio": {
     "title": "Pixel Studio",
     "topics": ["utility", "images", "privacy"],
-    "collection": "utilities",
-    "featured": true
+    "collection": "utilities"
   },
   "prima-vista": {
     "title": "Prima Vista",
@@ -159,8 +154,7 @@
     "title": "Runic Reflections",
     "topics": ["publishing", "language"],
     "language": "Python (Pelican)",
-    "collection": "language-writing",
-    "featured": true
+    "collection": "language-writing"
   },
   "shop-bench": {
     "title": "ShopBench",

@@ -128,7 +128,7 @@ jobs:
           mkdir -p _site/data
           cp index.html projects.html _site/
           cp -r css js assets _site/
-          cp data/sites.json _site/data/
+          cp data/sites.json data/featured.json _site/data/
           touch _site/.nojekyll
 
       - name: Configure Pages

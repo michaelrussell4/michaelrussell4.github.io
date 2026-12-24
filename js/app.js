@@ -39,7 +39,7 @@ function renderFeatured() {
   if (!grid) return;
   grid.replaceChildren();
 
-  const featured = getFeaturedSites(state.sites, 6);
+  const featured = getFeaturedSites(state.sites);
   const fragment = document.createDocumentFragment();
   for (const site of featured) {
     fragment.appendChild(

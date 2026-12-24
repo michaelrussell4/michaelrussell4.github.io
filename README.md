@@ -9,8 +9,9 @@ Built with zero trackers, zero ads, and zero external runtime frameworks: semant
 1. **`scripts/fetch_sites.py`** queries `https://api.github.com/users/michaelrussell4/repos?per_page=100&type=owner` (authenticated via `GITHUB_TOKEN` in GitHub Actions to avoid rate limits).
 2. It keeps public, non-archived repositories where `has_pages == true`, excluding `michaelrussell4.github.io` and any repository tagged with the GitHub topic `hide-from-hub`.
 3. For each repository, it extracts the display title, live GitHub Pages URL (or custom domain via `homepage` / `CNAME`), description (falling back to the first non-heading paragraph of `README.md` if blank), GitHub topics, primary language, `pushed_at`, and `html_url`, then writes `data/sites.json` sorted by `pushed_at` descending.
-4. **`data/overrides.json`** provides optional clean display titles and fallback topics used only when a repository has no GitHub topics assigned yet. Assigning topics directly on GitHub always takes precedence.
-5. **`.github/workflows/deploy.yml`** runs daily at `07:00 UTC`, on `workflow_dispatch`, and on push to `main` or `master`, refreshing `data/sites.json` and deploying `_site/` to GitHub Pages.
+4. **`data/overrides.json`** provides optional clean display titles, collection assignments, and fallback topics used only when a repository has no GitHub topics assigned yet. Assigning topics directly on GitHub always takes precedence.
+5. **`data/featured.json`** controls which projects appear in the homepage Featured section and their exact display order—edit the JSON array directly on GitHub or locally and push to update.
+6. **`.github/workflows/deploy.yml`** runs daily at `07:00 UTC`, on `workflow_dispatch`, and on push to `main` or `master`, refreshing `data/sites.json` and deploying `_site/` to GitHub Pages.
 
 ## Local Preview
 

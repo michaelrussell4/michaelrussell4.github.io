@@ -37,15 +37,6 @@ export const PROJECT_COLLECTION_MAP = {
   'diff-checker': 'utilities',
 };
 
-export const FEATURED_ORDER = [
-  'chess-lens',
-  'pdf-studio',
-  'file-alchemy',
-  'pixel-studio',
-  'bach-docs',
-  'runic-reflections',
-];
-
 export const LANGUAGE_COLORS = {
   Python: '#3572A5',
   TypeScript: '#3178C6',
@@ -181,34 +172,26 @@ export function getCollection(id) {
 }
 
 export function isFeaturedSite(site) {
-  if (site.featured === true) return true;
-  return FEATURED_ORDER.includes(site.name);
+  return site.featured === true;
 }
 
-export function getFeaturedSites(sites, limit = 6) {
-  const rankMap = new Map(FEATURED_ORDER.map((name, idx) => [name, idx]));
-  const flagged = sites.filter((s) => s.featured === true);
-  const pool = flagged.length > 0
-    ? flagged
-    : sites.filter((s) => FEATURED_ORDER.includes(s.name));
+export function getFeaturedSites(sites, fallbackLimit = 6) {
+  const flagged = sites
+    .filter((s) => s.featured === true)
+    .sort((a, b) => {
+      const rA = Number.isFinite(a.featuredRank) ? a.featuredRank : 9999;
+      const rB = Number.isFinite(b.featuredRank) ? b.featuredRank : 9999;
+      if (rA !== rB) return rA - rB;
+      return new Date(b.pushed_at || 0).getTime() - new Date(a.pushed_at || 0).getTime();
+    });
 
-  const sorted = [...pool].sort((a, b) => {
-    const rA = rankMap.has(a.name) ? rankMap.get(a.name) : 999;
-    const rB = rankMap.has(b.name) ? rankMap.get(b.name) : 999;
-    if (rA !== rB) return rA - rB;
-    return new Date(b.pushed_at || 0).getTime() - new Date(a.pushed_at || 0).getTime();
-  });
-
-  if (sorted.length >= limit) {
-    return sorted.slice(0, limit);
+  if (flagged.length > 0) {
+    return flagged;
   }
 
-  const chosen = new Set(sorted.map((s) => s.name));
-  const rest = [...sites]
-    .filter((s) => !chosen.has(s.name))
-    .sort((a, b) => new Date(b.pushed_at || 0).getTime() - new Date(a.pushed_at || 0).getTime());
-
-  return [...sorted, ...rest].slice(0, limit);
+  return [...sites]
+    .sort((a, b) => new Date(b.pushed_at || 0).getTime() - new Date(a.pushed_at || 0).getTime())
+    .slice(0, fallbackLimit);
 }
 
 export function getCurrentTheme() {
@@ -258,9 +241,10 @@ export function initThemeToggle(btn, getDualPreviews = () => null) {
 }
 
 export async function loadCatalogData() {
-  const [response, manifestRes] = await Promise.all([
+  const [response, manifestRes, featuredRes] = await Promise.all([
     fetch('data/sites.json', { cache: 'no-cache' }),
     fetch('assets/previews/manifest.json', { cache: 'no-cache' }).catch(() => null),
+    fetch('data/featured.json', { cache: 'no-cache' }).catch(() => null),
   ]);
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
@@ -274,11 +258,44 @@ export async function loadCatalogData() {
       dualPreviews = new Set();
     }
   }
+  let featuredFromFile = [];
+  if (featuredRes && featuredRes.ok) {
+    try {
+      const parsed = await featuredRes.json();
+      if (Array.isArray(parsed)) {
+        featuredFromFile = parsed
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim());
+      }
+    } catch {
+      featuredFromFile = [];
+    }
+  }
   const payload = await response.json();
   const rawSites = Array.isArray(payload) ? payload : payload.sites || [];
+  const featuredFromPayload =
+    !Array.isArray(payload) && Array.isArray(payload.featured)
+      ? payload.featured
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim())
+      : [];
+  const featuredOrder =
+    featuredFromFile.length > 0
+      ? featuredFromFile
+      : featuredFromPayload.length > 0
+        ? featuredFromPayload
+        : rawSites.filter((s) => s.featured === true).map((s) => s.name);
+
+  const rankMap = new Map();
+  featuredOrder.forEach((name, idx) => {
+    if (!rankMap.has(name)) rankMap.set(name, idx);
+  });
+
   const sites = rawSites.map((site) => ({
     ...site,
     collection: inferCollection(site),
+    featured: rankMap.has(site.name),
+    featuredRank: rankMap.has(site.name) ? rankMap.get(site.name) : null,
   }));
   return { payload, sites, dualPreviews };
 }
