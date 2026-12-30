@@ -26,7 +26,8 @@
     "shop-bench",
     "stewardship-lab",
     "tempo-deck",
-    "vocab-to-anki"
+    "vocab-to-anki",
+    "whistler"
   ],
   "single": [
     "Aegis-Vault",
@@ -77,6 +78,7 @@
     "snake": "2026-12-15T16:39:30Z",
     "stewardship-lab": "2026-12-23T21:50:26Z",
     "tempo-deck": "2026-12-23T21:50:18Z",
-    "vocab-to-anki": "2026-12-14T20:34:28Z"
+    "vocab-to-anki": "2026-12-14T20:34:28Z",
+    "whistler": "2026-12-30T20:12:16Z"
   }
 }
